@@ -1,0 +1,39 @@
+# Raw sequencing data
+data/raw/
+
+# Large processed single-cell objects
+*.h5ad
+*.rds
+
+# R workspace and temporary files
+.RData
+.Rhistory
+Rplots.pdf
+
+# macOS metadata
+.DS_Store
+._*
+.AppleDouble
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Jupyter temporary files
+*.tmp
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Temporary/test outputs
+*_test.csv
+
+# Reproducibility test artifacts (document results in README)
+reproducibility_test/
+
+# Large marker tables (regenerable from notebooks)
+figures/analysis/leiden_cluster_markers.csv
+results/tables/all_cluster_marker_genes.csv

@@ -1,56 +1,79 @@
-Interferon-β-Induced Transcriptional Responses in PBMCs from Patients with Systemic Lupus Erythematosus
-An integrated single-cell RNA-sequencing, pseudobulk differential expression and pathway enrichment analysis
-Dataset: Kang et al. — GSE96583, Batch 2
-Organism: Homo sapiens
-Experimental conditions: Control and IFN-β stimulation
-Stimulation duration: 6 hours
-Biological replicates: 8 paired SLE donors
-Analysis: Single-cell RNA-seq, pseudobulk differential expression, donor-level response analysis and Gene Set Enrichment Analysis (GSEA)
-Abstract
+# Interferon-β-Induced Transcriptional Responses in PBMCs from Patients with Systemic Lupus Erythematosus
+
+*An integrated single-cell RNA-sequencing, pseudobulk differential expression and pathway enrichment analysis*
+
+**Dataset:** Kang et al. — GSE96583, Batch 2  
+**Organism:** Homo sapiens  
+**Experimental conditions:** Control and IFN-β stimulation  
+**Stimulation duration:** 6 hours  
+**Biological replicates:** 8 paired SLE donors  
+**Analysis:** Single-cell RNA-seq, pseudobulk differential expression, donor-level response analysis and Gene Set Enrichment Analysis (GSEA)
+
+---
+
+# Abstract
+
 Interferon signalling is an important component of the immune dysregulation associated with systemic lupus erythematosus (SLE). Type I interferons, particularly interferon-α and interferon-β, activate transcriptional programmes involving interferon-stimulated genes, innate immune signalling and immune-cell activation.
 
-This project investigates the transcriptional response associated with IFN-β stimulation in peripheral blood mononuclear cells (PBMCs) from patients with SLE. The analysis uses Batch 2 of the Kang et al. single-cell RNA-sequencing dataset, available through the Gene Expression Omnibus under accession GSE96583. The experimental comparison consists of paired control and IFN-β-stimulated samples from eight SLE donors, with six hours of stimulation.
+This project investigates the transcriptional response associated with IFN-β stimulation in peripheral blood mononuclear cells (PBMCs) from patients with SLE. The analysis uses Batch 2 of the Kang et al. single-cell RNA-sequencing dataset, available through the Gene Expression Omnibus under accession GSE96583. The experimental comparison consists of paired control and IFN-β-stimulated samples from eight SLE donors, with six hours of stimulation.
 
 The computational workflow combines single-cell quality control, singlet selection, normalization, dimensionality reduction, clustering, marker-gene analysis and cell-type annotation with donor-aware pseudobulk differential expression analysis. Differential expression was performed using DESeq2 with a paired design accounting for donor identity. Pathway-level responses were investigated using Gene Set Enrichment Analysis against MSigDB Hallmark gene sets. Additional analyses examined paired donor expression responses, shared interferon leading-edge genes and differences in annotated cell-type proportions.
 
 After quality control and singlet selection, 24,526 cells and 16,105 genes were retained for downstream single-cell analysis. Whole-PBMC pseudobulk analysis identified 3,410 differentially expressed genes at an adjusted p-value threshold of 0.05. GSEA identified strong positive enrichment of interferon-alpha and interferon-gamma response pathways. Sixty-seven genes were shared between the leading edges of these two pathways; all 67 were significant in the DESeq2 analysis and showed increased expression in all eight donors in the paired donor-level analysis.
 
 The results support a strong and broadly consistent interferon-associated transcriptional response following IFN-β stimulation. The findings are interpreted in the context of whole-PBMC measurements, compositional effects, the small number of biological donors and the distinction between transcriptional cell states and changes in actual cell abundance.
-1. Introduction
-1.1 Systemic lupus erythematosus
+
+---
+
+# 1. Introduction
+
+## 1.1 Systemic lupus erythematosus
+
 Systemic lupus erythematosus is a chronic autoimmune disease characterized by immune dysregulation and the production of autoantibodies against self-antigens. The disease can affect multiple organ systems and is associated with complex interactions between innate and adaptive immune responses.
 
 One important feature of SLE is the abnormal activation of interferon-associated immune pathways. Type I interferon signalling is frequently implicated in the disease and can influence immune-cell activation, antigen presentation and inflammatory responses.
-1.2 Interferons and immune signalling
+
+## 1.2 Interferons and immune signalling
+
 Interferons are cytokines involved in immune regulation and host defence. Type I interferons include interferon-α and interferon-β.
 
 IFN-β stimulation can activate signalling pathways that alter the expression of numerous genes. These include interferon-stimulated genes involved in antiviral defence, nucleic-acid sensing, transcriptional regulation and immune signalling.
 
-The expression of genes such as ISG15, MX1, IFIT-family genes and other interferon-associated transcripts can provide evidence of an activated interferon response.
+The expression of genes such as `ISG15`, `MX1`, IFIT-family genes and other interferon-associated transcripts can provide evidence of an activated interferon response.
 
 Importantly, the expression of interferon-associated genes does not necessarily indicate that every immune cell has undergone the same response. Different cell populations can respond differently to stimulation.
-1.3 Peripheral blood mononuclear cells
+
+## 1.3 Peripheral blood mononuclear cells
+
 PBMCs are a heterogeneous population of circulating immune cells. They include:
+
 - T lymphocytes
 - B lymphocytes
 - Natural killer cells
 - Monocytes
 - Dendritic cells
 - Other minor blood-cell populations
+
 Because PBMCs contain several immune-cell populations, bulk measurements can reflect both changes in gene expression within individual cell populations and differences in the proportions of cells contributing to the sample.
 
 Single-cell RNA sequencing provides an opportunity to examine this cellular heterogeneity.
-1.4 Why single-cell RNA sequencing?
+
+## 1.4 Why single-cell RNA sequencing?
+
 Single-cell RNA sequencing measures gene expression at the individual-cell level.
 
 Unlike conventional bulk RNA sequencing, it can be used to:
+
 1. Identify transcriptionally distinct cell populations.
 2. Examine differences in gene expression across cell populations.
 3. Investigate treatment-associated transcriptional states.
 4. Visualize cellular heterogeneity.
 5. Examine the distribution of cell populations across experimental conditions.
+
 In this project, single-cell analysis was used to characterize the PBMC landscape and explore cell-state differences associated with IFN-β stimulation.
-1.5 Why pseudobulk differential expression?
+
+## 1.5 Why pseudobulk differential expression?
+
 Although single-cell measurements provide information at cellular resolution, individual cells from the same donor are not independent biological replicates.
 
 Treating thousands of cells as independent replicates can lead to pseudoreplication and inflated statistical confidence.
@@ -60,10 +83,17 @@ Pseudobulk analysis addresses this issue by aggregating raw single-cell counts a
 The resulting dataset contains one expression profile for each donor-condition combination. This permits statistical modelling at the biological sample level.
 
 In this project, pseudobulk aggregation produced 16 samples corresponding to eight donors, each with a control and IFN-β-stimulated sample.
-2. Research objectives
-2.1 Primary objective
+
+---
+
+# 2. Research objectives
+
+## 2.1 Primary objective
+
 To characterize the transcriptional response associated with six-hour IFN-β stimulation in PBMCs from patients with SLE using single-cell RNA sequencing and donor-aware pseudobulk differential expression analysis.
-2.2 Specific objectives
+
+## 2.2 Specific objectives
+
 1. Process and quality-control the Batch 2 single-cell count matrices.
 2. Integrate donor, stimulation and multiplet metadata.
 3. Identify and retain singlet cells for downstream analysis.
@@ -77,71 +107,102 @@ To characterize the transcriptional response associated with six-hour IFN-β sti
 11. Perform Hallmark pathway enrichment analysis using GSEA.
 12. Identify shared interferon-associated leading-edge genes.
 13. Assess the consistency of the shared interferon response across donors.
-2.3 Research questions
+
+## 2.3 Research questions
+
 - What transcriptional changes are associated with IFN-β stimulation?
 - Which genes show statistically significant differences between conditions?
 - Are interferon-associated pathways enriched following stimulation?
 - Are the observed expression responses consistent across the eight donors?
 - Which cell populations and transcriptional states are represented in the dataset?
 - Are there differences in the proportions of annotated cell populations between conditions?
-3. Dataset and experimental design
-3.1 Dataset source
-The project uses the Kang et al. IFN-β-stimulated PBMC single-cell RNA-sequencing dataset.
 
-GEO accession: GSE96583
-Organism: Homo sapiens
-Technology: 10x Genomics Chromium
-Selected dataset subset: Batch 2
+---
+
+# 3. Dataset and experimental design
+
+## 3.1 Dataset source
+
+The project uses the Kang et al. IFN-β-stimulated PBMC single-cell RNA-sequencing dataset.
+
+| Dataset characteristic | Description |
+|---|---|
+| GEO accession | GSE96583 |
+| Organism | Homo sapiens |
+| Technology | 10x Genomics Chromium |
+| Selected dataset subset | Batch 2 |
 
 The analysis focuses on two GEO samples:
-GEO sample	Experimental condition
-GSM2560248	Control
-GSM2560249	IFN-β stimulated
+
+| GEO sample | Experimental condition |
+|---|---|
+| GSM2560248 | Control |
+| GSM2560249 | IFN-β stimulated |
+
 The stimulation duration was six hours.
-3.2 Experimental design
+
+## 3.2 Experimental design
+
 The dataset contains PBMC samples from eight SLE donors.
 
 Each donor contributes two conditions:
+
 - Control
 - IFN-β stimulated
+
 This produces eight paired comparisons and 16 donor-condition samples.
-Experimental feature	Description
-Biological donors	8
-Conditions	2
-Samples per donor	2
-Total donor-condition samples	16
-Stimulation	IFN-β
-Stimulation duration	6 hours
-Biological design	Paired
+
+| Experimental feature | Description |
+|---|---|
+| Biological donors | 8 |
+| Conditions | 2 |
+| Samples per donor | 2 |
+| Total donor-condition samples | 16 |
+| Stimulation | IFN-β |
+| Stimulation duration | 6 hours |
+| Biological design | Paired |
+
 The comparison is between control and IFN-β-stimulated PBMCs from SLE donors.
 
 This is not an SLE-versus-healthy comparison. The analysis investigates a stimulation-associated response within the SLE donor samples.
-3.3 Raw data structure
+
+## 3.3 Raw data structure
+
 The raw Batch 2 input consisted of gene-expression matrices and associated barcode and gene annotation files.
 
 The files included:
-- GSE96583_batch2.genes.tsv.gz
+
+- `GSE96583_batch2.genes.tsv.gz`
 - GSM2560248-associated barcode and matrix files
 - GSM2560249-associated barcode and matrix files
-- GSE96583_RAW.tar
+- `GSE96583_RAW.tar`
 - Additional compressed matrix and barcode files
+
 The gene annotation file contained 35,635 genes.
 
 The two raw sample matrices contained:
-Condition	Initial cells
-Control	14,619
-IFN-β	14,446
-Total	29,065
+
+| Condition | Initial cells |
+|---|---:|
+| Control | 14,619 |
+| IFN-β | 14,446 |
+| **Total** | **29,065** |
+
 The matrices were processed into a combined single-cell dataset for downstream analysis.
-4. Computational environment and project organization
-4.1 Computational environment
+
+---
+
+# 4. Computational environment and project organization
+
+## 4.1 Computational environment
+
 The analysis used a macOS environment on an Apple Silicon machine.
 
 The recorded environment included:
+
 - Python 3.11
 - Scanpy 1.11.5
 - AnnData
-- MNE was used in a separate EEG project and is not part of this analysis.
 - R 4.6.2
 - DESeq2 1.52.0
 - Bioconductor 3.23
@@ -149,28 +210,27 @@ The recorded environment included:
 - msigdbr 26.1.1
 - enrichplot
 - org.Hs.eg.db 3.23.1
+
 The exact versions of all Python dependencies and all plotting packages should be taken from the final environment records rather than inferred.
-4.2 Project directory
+
+## 4.2 Project directory
+
 The consolidated project directory is stored on the external SSD:
 
-/Volumes/ghamsini/Hamsini_Documents/projects/ifnb_scrna
+`/Volumes/ghamsini/Hamsini_Documents/projects/ifnb_scrna`
 
 The project was reorganized to maintain a clear separation between raw data, processed data, analysis scripts, figures and results.
+
+```text
 ifnb_scrna/
-│
 ├── data/
 │   └── raw/
-│
 ├── docs/
-│
 ├── figures/
 │   ├── analysis/
 │   └── qc/
-│
 ├── notebooks_archive/
-│
 ├── r_workspace/
-│
 ├── results/
 │   ├── differential_expression/
 │   ├── logs/
@@ -178,255 +238,350 @@ ifnb_scrna/
 │   ├── pseudobulk/
 │   ├── tables/
 │   └── donor_analysis/
-│
 ├── scripts/
-│
 └── reproducibility_test/
+```
+
 Raw source files were retained as backups. Subsequent analysis was consolidated into the SSD project directory.
-5. Single-cell quality control and preprocessing
-5.1 Construction of the single-cell dataset
-The raw gene-expression data from Batch 2 of the Kang et al. dataset were obtained from the Gene Expression Omnibus (GEO) under accession GSE96583. Two samples were used for the analysis: GSM2560248, corresponding to the unstimulated control condition, and GSM2560249, corresponding to the IFN-β-stimulated condition.
+
+---
+
+# 5. Single-cell quality control and preprocessing
+
+## 5.1 Construction of the single-cell dataset
+
+The raw gene-expression data from Batch 2 of the Kang et al. dataset were obtained from the Gene Expression Omnibus (GEO) under accession GSE96583. Two samples were used for the analysis: GSM2560248, corresponding to the unstimulated control condition, and GSM2560249, corresponding to the IFN-β-stimulated condition.
 
 The gene-expression matrices were provided in Matrix Market format, with genes represented as rows and cell barcodes as columns. The matrices were loaded separately, and their dimensions were checked against the corresponding barcode and gene annotation files to ensure consistency.
 
 The matrices were transposed to obtain a cell-by-gene representation and converted into AnnData objects. The two objects were subsequently concatenated to construct a combined single-cell dataset.
 
 The initial dataset contained 29,065 cells and 35,635 genes, distributed as follows:
-Condition	Initial number of cells
-Control	14,619
-IFN-β	14,446
-Total	29,065
+
+| Condition | Initial number of cells |
+|---|---:|
+| Control | 14,619 |
+| IFN-β | 14,446 |
+| **Total** | **29,065** |
+
 The raw expression values were retained as integer counts throughout the quality-control stage.
-5.2 Metadata integration and validation
+
+## 5.2 Metadata integration and validation
+
 Cell-level metadata supplied with the original dataset were integrated into the combined AnnData object. The metadata contained donor identity, stimulation labels, original cluster assignments, cell-type annotations, multiplet classifications and t-SNE coordinates.
 
-An important consideration during metadata integration was the presence of barcode-format inconsistencies. The AnnData barcodes contained sample-specific GEO prefixes, whereas the original metadata used barcodes without these prefixes. Additionally, 313 stimulated-cell barcodes used a terminal -11 suffix in the metadata, while the corresponding expression matrix used -1.
+An important consideration during metadata integration was the presence of barcode-format inconsistencies. The AnnData barcodes contained sample-specific GEO prefixes, whereas the original metadata used barcodes without these prefixes. Additionally, 313 stimulated-cell barcodes used a terminal `-11` suffix in the metadata, while the corresponding expression matrix used `-1`.
 
 To resolve these differences, the sample prefix and terminal numeric barcode suffix were removed from both sets of identifiers. A mapping key was then constructed using the barcode sequence and experimental condition. Including the condition ensured that identical barcode sequences occurring in the two samples were treated as distinct observations.
 
 The resulting mapping keys were verified to be unique in both datasets. A one-to-one correspondence was established between all 29,065 expression-matrix barcodes and 29,065 metadata records.
 
 The experimental condition was assigned using GEO sample identity:
+
 - GSM2560248 → Control
 - GSM2560249 → IFN-β
-The assigned conditions were checked against the original stimulation labels, with complete agreement between the two sources. Donor identity was stored in a standardized donor_id column, while the original stimulation and multiplet labels were retained for traceability.
+
+The assigned conditions were checked against the original stimulation labels, with complete agreement between the two sources. Donor identity was stored in a standardized `donor_id` column, while the original stimulation and multiplet labels were retained for traceability.
 
 Nine cells lacked an original cell-type annotation. However, their donor, stimulation, cluster and multiplet metadata were available. These cells were retained rather than removed solely because of the missing cell-type annotation.
-5.3 Calculation of cell-level quality-control metrics
-Quality-control metrics were calculated using Scanpy’s calculate_qc_metrics function to assess sequencing depth, gene detection and the distribution of expression across genes.
+
+## 5.3 Calculation of cell-level quality-control metrics
+
+Quality-control metrics were calculated using Scanpy’s `calculate_qc_metrics` function to assess sequencing depth, gene detection and the distribution of expression across genes.
 
 The following metrics were examined:
 
-1. Total UMI counts per cell (total_counts)
+**1. Total UMI counts per cell (`total_counts`)**
 
 This represents the sum of all gene-expression counts detected within an individual cell. It provides an indication of the sequencing depth or total captured transcript abundance for that cell.
 
-2. Number of detected genes per cell (n_genes_by_counts)
+**2. Number of detected genes per cell (`n_genes_by_counts`)**
 
 This represents the number of genes with non-zero expression counts in each cell. It provides an indication of the transcriptional complexity captured from that cell.
 
-3. Mitochondrial transcript percentage (pct_counts_mt)
+**3. Mitochondrial transcript percentage (`pct_counts_mt`)**
 
-Thirteen genes were identified as mitochondrial genes using the human mitochondrial gene-symbol prefix MT-. The percentage of total counts assigned to these genes was calculated for each cell.
+Thirteen genes were identified as mitochondrial genes using the human mitochondrial gene-symbol prefix `MT-`. The percentage of total counts assigned to these genes was calculated for each cell.
 
-4. Percentage of counts contributed by highly expressed genes
+**4. Percentage of counts contributed by highly expressed genes**
 
 The percentage of counts originating from the top 10, 20 and 50 most highly expressed genes was calculated. These metrics were examined to understand whether a small number of genes dominated the expression profile of individual cells.
 
 The distributions of total counts, detected genes and mitochondrial percentages were summarized separately for the control and IFN-β conditions.
 
 The initial QC summaries showed the following:
-Metric	IFN-β mean	IFN-β median	Control mean	Control median
-Total counts	1,734.74	1,346	1,610.30	1,256
-Detected genes	611.80	546	597.36	520
-Mitochondrial percentage	0	0	0	0
+
+| Metric | IFN-β mean | IFN-β median | Control mean | Control median |
+|---|---:|---:|---:|---:|
+| Total counts | 1,734.74 | 1,346 | 1,610.30 | 1,256 |
+| Detected genes | 611.80 | 546 | 597.36 | 520 |
+| Mitochondrial percentage | 0 | 0 | 0 | 0 |
+
 Mitochondrial percentages were zero across both conditions, despite the identification of 13 mitochondrial genes. Consequently, mitochondrial percentage was inspected but was not used as a cell-filtering criterion in this workflow.
-5.4 Exploratory assessment of quality-control metrics
+
+## 5.4 Exploratory assessment of quality-control metrics
+
 The distributions of total UMI counts and detected genes were examined using histograms and violin plots, grouped by experimental condition. A scatter plot of total counts against detected genes was also generated to assess the relationship between sequencing depth and gene detection.
 
-Figure 5.1. QC metric distributions by experimental condition
+**Figure 5.1. QC metric distributions by experimental condition**
 
-Figure 5.2. Relationship between total UMI counts and detected genes
+![QC metric distributions by experimental condition](../figures/qc/qc_violin_plots.png)
 
-Figure 5.3. Distributions of total UMI counts and detected genes
+**Figure 5.2. Relationship between total UMI counts and detected genes**
+
+![Total counts versus detected genes](../figures/qc/qc_counts_vs_genes.png)
+
+**Figure 5.3. Distributions of total UMI counts and detected genes**
+
+![QC histograms](../figures/qc/qc_histograms.png)
 
 The scatter plot showed a positive relationship between total UMI counts and the number of detected genes. Cells with higher total counts generally exhibited higher gene detection, while a small number of cells occupied the low-gene-detection region of the distribution.
 
 The histograms showed right-skewed distributions for both total counts and detected genes, with a relatively small number of cells exhibiting substantially higher values than the majority of observations.
 
 The number of cells below selected detected-gene thresholds was also examined:
-Detected-gene threshold	Number of cells below threshold	Percentage of initial cells
-50	52	0.18%
-100	169	0.58%
-150	190	0.65%
-200	194	0.67%
-250	234	0.81%
-300	525	1.81%
+
+| Detected-gene threshold | Number of cells below threshold | Percentage of initial cells |
+|---|---:|---:|
+| 50 | 52 | 0.18% |
+| 100 | 169 | 0.58% |
+| 150 | 190 | 0.65% |
+| 200 | 194 | 0.67% |
+| 250 | 234 | 0.81% |
+| 300 | 525 | 1.81% |
+
 An additional examination of cells with fewer than 200 detected genes showed that their median percentage of counts contributed by the top 10 genes was approximately 97% in both conditions. This indicated that expression in these low-gene-detection cells was highly concentrated among a small number of genes.
 
 These exploratory observations motivated the subsequent distribution-based outlier detection procedure.
-5.5 Cell-level outlier detection using the median absolute deviation method
+
+## 5.5 Cell-level outlier detection using the median absolute deviation method
+
 Potential low-quality and unusually high-count cells were identified using the median absolute deviation (MAD) method.
 
 Outlier detection was performed separately for the control and IFN-β conditions to account for differences in the distributions of quality-control measurements between the two experimental groups.
 
 Two metrics were used for outlier detection:
-- total_counts
-- n_genes_by_counts
+
+- `total_counts`
+- `n_genes_by_counts`
+
 Both metrics were transformed using the natural logarithm after adding one:
 
-\(x_{\log} = \log(1+x)\)
+\[
+x_{\log} = \log(1+x)
+\]
 
 The transformation was applied to reduce the influence of right-skewed distributions and extreme observations.
 
 For each condition and each QC metric, the median and median absolute deviation were calculated. MAD was defined as:
 
-\(\mathrm{MAD} = \operatorname{median}\left(\left|x_i-\operatorname{median}(x)\right|\right)\)
+\[
+\mathrm{MAD} =
+\operatorname{median}
+\left(
+|x_i-\operatorname{median}(x)|
+\right)
+\]
 
 Lower and upper thresholds were then calculated using five times the MAD:
 
-\(L = \operatorname{median}(x)-5\times\mathrm{MAD}\)
+\[
+L = \operatorname{median}(x)-5\times\mathrm{MAD}
+\]
 
-\(U = \operatorname{median}(x)+5\times\mathrm{MAD}\)
+\[
+U = \operatorname{median}(x)+5\times\mathrm{MAD}
+\]
 
 A cell was flagged as an outlier if its log-transformed QC metric fell below the lower threshold or exceeded the upper threshold.
 
 The thresholds were subsequently transformed back to the original measurement scale using the inverse transformation:
 
-\(x = \exp(x_{\log})-1\)
+\[
+x = \exp(x_{\log})-1
+\]
 
 The resulting condition-specific thresholds were:
-Condition	QC metric	Lower threshold	Upper threshold
-Control	Total UMI counts	236.84	6,642.36
-Control	Detected genes	174.27	1,547.66
-IFN-β	Total UMI counts	244.73	7,382.85
-IFN-β	Detected genes	183.24	1,623.03
+
+| Condition | QC metric | Lower threshold | Upper threshold |
+|---|---|---:|---:|
+| Control | Total UMI counts | 236.84 | 6,642.36 |
+| Control | Detected genes | 174.27 | 1,547.66 |
+| IFN-β | Total UMI counts | 244.73 | 7,382.85 |
+| IFN-β | Detected genes | 183.24 | 1,623.03 |
+
 A cell was classified as a QC outlier if it fell outside the threshold range for either total counts or detected genes. Therefore, cells flagged by both metrics were counted only once when calculating the total number of removed cells.
 
 The use of condition-specific thresholds allowed each experimental group to be assessed relative to its own QC distribution rather than applying a common threshold across both conditions.
-5.6 Cell-level filtering results
+
+## 5.6 Cell-level filtering results
+
 Following application of the 5-MAD thresholds, the number of cells flagged by each QC metric was summarized separately for the two conditions.
-Measure	Control	IFN-β
-Initial cells	14,619	14,446
-Total-count outliers	15	8
-Detected-gene outliers	148	124
-Unique cells flagged	152	125
-Cells retained	14,467	14,321
-Retention percentage	98.96%	99.13%
+
+| Measure | Control | IFN-β |
+|---|---:|---:|
+| Initial cells | 14,619 | 14,446 |
+| Total-count outliers | 15 | 8 |
+| Detected-gene outliers | 148 | 124 |
+| Unique cells flagged | 152 | 125 |
+| Cells retained | 14,467 | 14,321 |
+| Retention percentage | 98.96% | 99.13% |
+
 Eighteen cells were flagged by both QC metrics. Consequently, the combined number of unique outlier cells was 277 rather than the sum of the individual metric-specific outlier counts.
 
 Overall, 277 cells were removed, leaving 28,788 cells for subsequent gene filtering.
 
 The relatively high retention percentages indicate that the filtering procedure excluded a small proportion of cells with unusually low or high QC measurements while retaining the majority of the original dataset.
-5.7 Gene-level filtering
+
+## 5.7 Gene-level filtering
+
 After cell-level outlier removal, gene filtering was performed to exclude genes detected in very few cells.
 
 For each gene, the number of retained cells with a non-zero expression count was calculated. Genes detected in fewer than three cells were removed.
 
 The filtering criterion was therefore:
 
-\(n_{\mathrm{cells}}(g) \geq 3\)
+\[
+n_{\mathrm{cells}}(g) \geq 3
+\]
 
 This step removed genes with extremely low detection prevalence, reducing the number of features carried into downstream analysis.
 
 The resulting gene-filtering summary was:
-Measure	Number of genes
-Genes before filtering	35,635
-Genes detected in fewer than 3 cells	19,530
-Genes retained	16,105
+
+| Measure | Number of genes |
+|---|---:|
+| Genes before filtering | 35,635 |
+| Genes detected in fewer than 3 cells | 19,530 |
+| Genes retained | 16,105 |
+
 Following cell-level and gene-level filtering, the AnnData object contained 28,788 cells and 16,105 genes.
 
 This gene-detection filter was distinct from the later gene-expression filter applied during pseudobulk differential expression analysis.
-5.8 Singlet selection
-The original dataset included multiplet classifications identifying cells as singlets, doublets or ambiguous multiplets (ambs).
+
+## 5.8 Singlet selection
+
+The original dataset included multiplet classifications identifying cells as singlets, doublets or ambiguous multiplets (`ambs`).
 
 Following QC filtering, cells labelled as singlets in the original study metadata were retained for downstream single-cell analysis and pseudobulk aggregation. Cells classified as doublets or ambiguous multiplets were excluded.
 
 Of the 28,788 cells remaining after QC and gene filtering, 24,526 were classified as singlets.
-Measure	Number of cells
-Cells after QC and gene filtering	28,788
-Singlets retained	24,526
-Non-singlets excluded	4,262
+
+| Measure | Number of cells |
+|---|---:|
+| Cells after QC and gene filtering | 28,788 |
+| Singlets retained | 24,526 |
+| Non-singlets excluded | 4,262 |
+
 The final singlet distribution was:
-Condition	Singlet cells
-Control	12,238
-IFN-β	12,288
-Total	24,526
+
+| Condition | Singlet cells |
+|---|---:|
+| Control | 12,238 |
+| IFN-β | 12,288 |
+| **Total** | **24,526** |
+
 The retained cells represented eight biological donors:
-Donor ID	Number of singlet cells
-1015	5,084
-1488	4,571
-1256	4,128
-1016	3,355
-1244	3,341
-101	2,016
-107	1,041
-1039	990
-Total	24,526
-5.9 Preservation of raw counts and generation of the final dataset
+
+| Donor ID | Number of singlet cells |
+|---|---:|
+| 1015 | 5,084 |
+| 1488 | 4,571 |
+| 1256 | 4,128 |
+| 1016 | 3,355 |
+| 1244 | 3,341 |
+| 101 | 2,016 |
+| 107 | 1,041 |
+| 1039 | 990 |
+| **Total** | **24,526** |
+
+## 5.9 Preservation of raw counts and generation of the final dataset
+
 The final singlet-only AnnData object was saved for downstream single-cell analysis.
 
-The original unnormalized integer expression counts were preserved in AnnData.layers["counts"]. The expression matrix in X also contained raw counts at this stage.
+The original unnormalized integer expression counts were preserved in `AnnData.layers["counts"]`. The expression matrix in `X` also contained raw counts at this stage.
 
 Sanity checks were performed to verify that the stored counts were non-negative integers and that the counts layer was retained in the saved object.
 
 The final processed object was saved as:
 
-results/processed/batch2_singlets.h5ad
+`results/processed/batch2_singlets.h5ad`
 
 The QC-filtered intermediate object was also saved as:
 
-results/processed/batch2_qc_filtered.h5ad
+`results/processed/batch2_qc_filtered.h5ad`
 
 No library-size normalization or logarithmic transformation was performed during this QC notebook. Normalization, log transformation, highly variable gene selection, dimensionality reduction and clustering were carried out in the subsequent single-cell analysis stage.
 
 Preserving the raw integer counts was particularly important for pseudobulk differential expression analysis, as the downstream DESeq2 workflow requires raw count data rather than normalized or log-transformed expression values.
-5.10 Summary of the quality-control workflow
+
+## 5.10 Summary of the quality-control workflow
+
 The complete processing workflow and the number of retained cells and genes at each stage are summarized below.
-Processing stage	Number of cells	Number of genes
-Initial combined dataset	29,065	35,635
-After cell-level 5-MAD filtering	28,788	35,635
-After gene filtering	28,788	16,105
-After singlet selection	24,526	16,105
+
+| Processing stage | Number of cells | Number of genes |
+|---|---:|---:|
+| Initial combined dataset | 29,065 | 35,635 |
+| After cell-level 5-MAD filtering | 28,788 | 35,635 |
+| After gene filtering | 28,788 | 16,105 |
+| After singlet selection | 24,526 | 16,105 |
+
 The final dataset consisted of 24,526 singlet cells and 16,105 genes, with 12,238 control cells and 12,288 IFN-β-stimulated cells.
 
 The resulting AnnData object retained donor identity, experimental condition, original stimulation labels, cluster assignments, multiplet classifications and other available cell-level metadata. Raw integer counts were preserved for subsequent normalization and pseudobulk differential expression analysis.
 
 This QC procedure provided a filtered and metadata-validated dataset for downstream exploration of transcriptional heterogeneity and IFN-β-associated gene-expression responses.
-6. Single-cell expression analysis
-6.1 Normalization and log transformation
-Following quality control and singlet selection, the dataset contained 24,526 cells and 16,105 genes. The raw integer expression counts were preserved in AnnData.layers["counts"] to ensure that the original count data remained available for downstream pseudobulk analysis.
 
-For exploratory single-cell analysis, the raw counts were restored to the main expression matrix (X) and normalized using library-size normalization. Each cell was scaled to a target total of 10,000 counts:
+---
 
-\(X^{\prime}_{ij}=\frac{X_{ij}}{\sum_j X_{ij}}\times 10{,}000\)
+# 6. Single-cell expression analysis
 
-A natural logarithmic transformation using log1p was subsequently applied:
+## 6.1 Normalization and log transformation
 
-\(X^{\prime\prime}_{ij}=\log(1+X^{\prime}_{ij})\)
+Following quality control and singlet selection, the dataset contained 24,526 cells and 16,105 genes. The raw integer expression counts were preserved in `AnnData.layers["counts"]` to ensure that the original count data remained available for downstream pseudobulk analysis.
 
-The resulting matrix contained log-normalized expression values stored as float32, while the original count layer remained unchanged as int32.
+For exploratory single-cell analysis, the raw counts were restored to the main expression matrix (`X`) and normalized using library-size normalization. Each cell was scaled to a target total of 10,000 counts:
+
+\[
+X'_{ij} =
+\frac{X_{ij}}{\sum_j X_{ij}}
+\times 10{,}000
+\]
+
+A natural logarithmic transformation using `log1p` was subsequently applied:
+
+\[
+X''_{ij} = \log(1+X'_{ij})
+\]
+
+The resulting matrix contained log-normalized expression values stored as `float32`, while the original count layer remained unchanged as `int32`.
 
 The full-gene log-normalized object was saved as:
 
-results/processed/batch2_log_normalized.h5ad
+`results/processed/batch2_log_normalized.h5ad`
 
 This separation ensured that normalized expression values were used for dimensionality reduction and exploratory analysis, while raw integer counts were retained for pseudobulk aggregation and differential expression analysis.
-6.2 Highly variable gene selection
+
+## 6.2 Highly variable gene selection
+
 Highly variable genes (HVGs) were identified to select genes exhibiting substantial expression variability across cells.
 
 The Seurat-based method implemented in Scanpy was used to select the 2,000 most highly variable genes:
-- Method: seurat
+
+- Method: Seurat
 - Number of selected genes: 2,000
 - Total genes before selection: 16,105
+
 The selected genes were used for dimensionality reduction and neighbourhood graph construction.
 
-The complete log-normalized expression matrix containing all 16,105 genes was retained in the .raw representation of the AnnData object. This allowed subsequent marker-gene visualization to access genes outside the HVG subset.
+The complete log-normalized expression matrix containing all 16,105 genes was retained in the `.raw` representation of the AnnData object. This allowed subsequent marker-gene visualization to access genes outside the HVG subset.
 
-The HVG dispersion plot showed that the selected genes generally exhibited elevated normalized dispersion relative to the remaining genes. Several genes displayed particularly high variability, including IGLL5, HBA1, IFNG, PPBP and HBA2.
+The HVG dispersion plot showed that the selected genes generally exhibited elevated normalized dispersion relative to the remaining genes. Several genes displayed particularly high variability, including `IGLL5`, `HBA1`, `IFNG`, `PPBP` and `HBA2`.
 
 The selected genes were not assumed to represent biological markers automatically; their contribution to downstream clustering was interpreted alongside the resulting principal components and cluster-marker profiles.
-6.3 Principal component analysis
+
+## 6.3 Principal component analysis
+
 Principal component analysis (PCA) was performed on the selected highly variable genes to reduce the dimensionality of the expression matrix.
 
 Before PCA, the HVG expression matrix was scaled using gene-wise centering and scaling, with scaled values clipped at a maximum absolute value of 10.
@@ -441,32 +596,47 @@ This pattern indicates that experimental condition is associated with substantia
 
 The PCA variance-ratio plot showed a progressive reduction in the variance explained by successive components, indicating that the leading components captured more of the overall variation than later components.
 
-Figure 6.1. Cumulative variance explained by principal components
+**Figure 6.1. Cumulative variance explained by principal components**
 
-6.4 Neighbourhood graph construction
+![Cumulative variance explained by principal components](../figures/qc/pca_cumulative_variance.png)
+
+## 6.4 Neighbourhood graph construction
+
 A cell-neighbourhood graph was constructed using the PCA representation.
 
 The graph was generated using the following parameters:
+
 - Number of neighbours: 15
 - Number of principal components: 30
 - Distance metric: Euclidean
 - Neighbourhood construction method: UMAP
 - Random seed: 42
+
 The resulting distance and connectivity matrices each had dimensions of 24,526 × 24,526.
 
 The graph represented relationships between cells based on their transcriptional similarity in the reduced-dimensionality space. It was subsequently used as the input for UMAP visualization and Leiden clustering.
-6.5 UMAP visualization
+
+## 6.5 UMAP visualization
+
 Uniform Manifold Approximation and Projection (UMAP) was applied to the neighbourhood graph to visualize the transcriptional relationships between cells in two dimensions.
 
 Three visualizations were generated:
+
 - UMAP coloured by experimental condition.
 - UMAP coloured by donor identity.
 - UMAP coloured by Leiden cluster.
-Figure 6.2. UMAP coloured by experimental condition
 
-Figure 6.3. UMAP coloured by donor identity
+**Figure 6.2. UMAP coloured by experimental condition**
 
-Figure 6.4. UMAP coloured by Leiden cluster
+![UMAP by condition](../notebooks/figures/umap_condition.png)
+
+**Figure 6.3. UMAP coloured by donor identity**
+
+![UMAP by donor](../notebooks/figures/umap_donor.png)
+
+**Figure 6.4. UMAP coloured by Leiden cluster**
+
+![UMAP by Leiden cluster](../notebooks/figures/umap_leiden.png)
 
 The condition-coloured UMAP showed several regions enriched for either IFN-β-stimulated or control cells, alongside regions containing cells from both conditions.
 
@@ -475,37 +645,44 @@ This distribution suggests that stimulation-associated transcriptional differenc
 The donor-coloured UMAP showed that cells from multiple donors were distributed across several regions of the embedding rather than forming completely donor-specific groups. This suggests that the observed organization is not simply a separation by donor identity. Nevertheless, the visualization does not exclude donor-associated variation.
 
 UMAP represents a nonlinear projection of the neighbourhood structure. Distances and apparent separations in the two-dimensional embedding should therefore not be interpreted as direct quantitative measurements of biological distance or cell abundance.
-6.6 Leiden clustering
+
+## 6.6 Leiden clustering
+
 Leiden clustering was applied to the constructed neighbourhood graph to identify groups of transcriptionally similar cells.
 
 The clustering was performed with:
+
 - Resolution: 0.8
 - Random seed: 42
+
 A total of 18 clusters were identified, numbered 0–17.
 
 The cluster sizes ranged from 20 cells in cluster 17 to 4,492 cells in cluster 0.
 
 The distribution of cells across clusters was:
-Cluster	Number of cells
-0	4,492
-1	4,135
-2	3,169
-3	2,774
-4	2,248
-5	1,795
-6	1,228
-7	1,087
-8	800
-9	759
-10	556
-11	483
-12	310
-13	294
-14	188
-15	106
-16	82
-17	20
-Total	24,526
+
+| Cluster | Number of cells |
+|---|---:|
+| 0 | 4,492 |
+| 1 | 4,135 |
+| 2 | 3,169 |
+| 3 | 2,774 |
+| 4 | 2,248 |
+| 5 | 1,795 |
+| 6 | 1,228 |
+| 7 | 1,087 |
+| 8 | 800 |
+| 9 | 759 |
+| 10 | 556 |
+| 11 | 483 |
+| 12 | 310 |
+| 13 | 294 |
+| 14 | 188 |
+| 15 | 106 |
+| 16 | 82 |
+| 17 | 20 |
+| **Total** | **24,526** |
+
 The condition composition varied substantially between clusters. Several clusters were strongly enriched for IFN-β-stimulated cells, whereas others predominantly contained control cells.
 
 For example, clusters 1, 3, 6 and 10 were enriched for IFN-β-stimulated cells, while clusters 0, 2, 7 and 11 were predominantly composed of control cells.
@@ -515,195 +692,263 @@ Other clusters contained more balanced contributions from both conditions.
 These differences indicate that the transcriptional organization captured by Leiden clustering is associated with experimental condition. However, cluster composition alone cannot establish cell identity or demonstrate a specific biological mechanism.
 
 The resulting cluster structure was further investigated through marker-gene analysis.
-7. Marker-gene analysis and provisional cell-type characterization
-7.1 Identification of cluster-marker genes
+---
+
+# 7. Marker-gene analysis and provisional cell-type characterization
+
+## 7.1 Identification of cluster-marker genes
+
 Marker-gene analysis was performed to investigate the transcriptional characteristics of the 18 Leiden clusters.
 
 The Wilcoxon rank-sum test implemented in Scanpy was used to identify genes enriched in each cluster relative to the remaining cells.
 
 The analysis used:
+
 - Grouping variable: Leiden cluster.
 - Statistical method: Wilcoxon rank-sum test.
-- Expression source: Full-gene log-normalized expression in .raw.
+- Expression source: Full-gene log-normalized expression in `.raw`.
 - Multiple-testing correction: Benjamini–Hochberg procedure.
+
 A total of 289,890 cluster-gene comparisons were returned. Of these, 11,242 were positive markers with an adjusted p-value below 0.05 and a positive estimated log-fold change.
 
 The top 15 positive marker genes for each cluster were extracted and ranked by log-fold change.
 
 The analysis generated:
-- results/tables/all_cluster_marker_genes.csv
-- results/tables/top15_markers_per_cluster.csv
+
+- `results/tables/all_cluster_marker_genes.csv`
+- `results/tables/top15_markers_per_cluster.csv`
+
 The complete marker table contained 270 selected entries, comprising 15 positive markers for each of the 18 Leiden clusters. For visualization, the five highest-ranked genes per cluster were selected from this existing table and plotted by their estimated log-fold changes.
 
-Figure 7.2. Top five significant positive marker genes per Leiden cluster
+**Figure 7.2. Top five significant positive marker genes per Leiden cluster**
+
+![Top five marker genes per Leiden cluster](../figures/analysis/top5_marker_genes_per_cluster.png)
 
 The bars represent estimated log-fold changes for the selected genes. This plot summarizes cluster-marker rankings; it does not show absolute expression levels. The complete top-15 marker table is retained as a CSV output.
 
 These results were used alongside the PBMC marker dot plot to investigate the possible identities of the clusters.
 
 An important limitation is that these marker comparisons were performed at the individual-cell level. Their statistical significance does not account for donor-level biological replication. They are therefore exploratory markers for cluster characterization and should not be interpreted as donor-aware differential-expression results.
-7.2 Visualization of established PBMC markers
+
+## 7.2 Visualization of established PBMC markers
+
 A reference panel of established immune-cell markers was used to examine the identities of the Leiden clusters.
 
 The marker panel included genes associated with:
-- T cells: CD3D, CD3E
-- CD4 T cells: CD4, IL7R, LTB
-- CD8 T cells: CD8A, CD8B, GZMK
-- B cells: MS4A1, CD79A, CD79B, CD74
-- NK cells: NKG7, GNLY, KLRD1, PRF1
-- Monocytes: LYZ, LST1, CTSS, FCN1
-- Classical monocytes: S100A8, S100A9, VCAN
-- Non-classical monocytes: FCGR3A, MS4A7, LILRB1
-- Dendritic cells: FCER1A, CD1C, CLEC10A
-- Plasmacytoid dendritic cells: GZMB, IL3RA
-- Platelets: PPBP, PF4
+
+- T cells: `CD3D`, `CD3E`
+- CD4 T cells: `CD4`, `IL7R`, `LTB`
+- CD8 T cells: `CD8A`, `CD8B`, `GZMK`
+- B cells: `MS4A1`, `CD79A`, `CD79B`, `CD74`
+- NK cells: `NKG7`, `GNLY`, `KLRD1`, `PRF1`
+- Monocytes: `LYZ`, `LST1`, `CTSS`, `FCN1`
+- Classical monocytes: `S100A8`, `S100A9`, `VCAN`
+- Non-classical monocytes: `FCGR3A`, `MS4A7`, `LILRB1`
+- Dendritic cells: `FCER1A`, `CD1C`, `CLEC10A`
+- Plasmacytoid dendritic cells: `GZMB`, `IL3RA`
+- Platelets: `PPBP`, `PF4`
+
 The dot plot represented the fraction of cells expressing each marker through dot size and the mean expression within each cluster through dot colour.
 
-Figure 7.1. Expression of canonical PBMC lineage markers across Leiden clusters
+**Figure 7.1. Expression of canonical PBMC lineage markers across Leiden clusters**
+
+![Canonical PBMC marker dot plot](../figures/analysis/pbmc_marker_dotplot.png)
 
 The dot plot was used alongside the cluster-marker rankings to investigate the possible identities of the clusters.
 
-The marker dot plot was recovered from the saved output of the analysis notebook and exported as figures/analysis/pbmc_marker_dotplot.png. The top-five marker visualization was generated from the existing top15_markers_per_cluster.csv table and saved as figures/analysis/top5_marker_genes_per_cluster.png. Neither figure required rerunning marker identification.
+The marker dot plot was recovered from the saved output of the analysis notebook and exported as `figures/analysis/pbmc_marker_dotplot.png`. The top-five marker visualization was generated from the existing `top15_markers_per_cluster.csv` table and saved as `figures/analysis/top5_marker_genes_per_cluster.png`. Neither figure required rerunning marker identification.
 
 Marker combinations were considered rather than relying on individual genes to assign cell identities.
-7.3 Provisional interpretation of cluster identities
+
+## 7.3 Provisional interpretation of cluster identities
+
 The combination of cluster-marker rankings and the PBMC marker dot plot provided preliminary evidence for several broad immune-cell populations.
-T-cell populations
-Clusters 0 and 1 showed expression of T-cell-associated genes, including CD3D, CD3E, LTB, CD27 and IL7R.
 
-Cluster 0 showed a prominent T-cell-associated marker profile, including CD3D, CD3E, LTB, MAL and CD27.
+### T-cell populations
 
-Cluster 1 also expressed T-cell-associated genes, including GIMAP4, GIMAP5, CCR7 and SELL. In addition, it showed elevated expression of interferon-associated genes such as IFI6, ISG15 and IFIT3.
+Clusters 0 and 1 showed expression of T-cell-associated genes, including `CD3D`, `CD3E`, `LTB`, `CD27` and `IL7R`.
+
+Cluster 0 showed a prominent T-cell-associated marker profile, including `CD3D`, `CD3E`, `LTB`, `MAL` and `CD27`.
+
+Cluster 1 also expressed T-cell-associated genes, including `GIMAP4`, `GIMAP5`, `CCR7` and `SELL`. In addition, it showed elevated expression of interferon-associated genes such as `IFI6`, `ISG15` and `IFIT3`.
 
 This combination suggests a T-cell population with a prominent interferon-associated transcriptional state.
 
-Cluster 8 also showed T-cell-associated markers, including CD8B, CCR7 and CD27. Its exact subtype requires further examination.
+Cluster 8 also showed T-cell-associated markers, including `CD8B`, `CCR7` and `CD27`. Its exact subtype requires further examination.
 
-Cluster 9 was characterized by genes such as HSPA6, HSPH1, NR4A2, GADD45A and GADD45G, suggesting an activation- or stress-associated transcriptional state. Its lineage identity requires further validation.
+Cluster 9 was characterized by genes such as `HSPA6`, `HSPH1`, `NR4A2`, `GADD45A` and `GADD45G`, suggesting an activation- or stress-associated transcriptional state. Its lineage identity requires further validation.
 
-Cluster 4 showed a cytotoxic T-cell-associated profile, with expression of CD8A, CD8B, CCL5, NKG7, GZMB, GZMH, GZMK and EOMES.
-NK-cell population
+Cluster 4 showed a cytotoxic T-cell-associated profile, with expression of `CD8A`, `CD8B`, `CCL5`, `NKG7`, `GZMB`, `GZMH`, `GZMK` and `EOMES`.
+
+### NK-cell population
+
 Cluster 5 showed strong expression of cytotoxic and NK-associated markers, including:
-- GNLY
-- NKG7
-- GZMB
-- GZMA
-- PRF1
-- KLRC1
-- KLRF1
-- CD244
+
+- `GNLY`
+- `NKG7`
+- `GZMB`
+- `GZMA`
+- `PRF1`
+- `KLRC1`
+- `KLRF1`
+- `CD244`
+
 This marker combination supports a provisional NK-cell-associated identity for this cluster.
-B-cell populations
-Clusters 6 and 7 showed strong expression of B-cell-associated markers, including CD79A, CD79B, MS4A1, CD19 and CD74.
 
-Cluster 6 expressed genes including TNFRSF13B, BANK1, BLNK, FCRLA and IGLL5, consistent with a mature or activated/memory-associated B-cell profile.
+### B-cell populations
 
-Cluster 7 expressed TCL1A, TNFRSF13C, BLK, CD79A, CD79B and MS4A1, suggesting a more naive B-cell-associated profile.
+Clusters 6 and 7 showed strong expression of B-cell-associated markers, including `CD79A`, `CD79B`, `MS4A1`, `CD19` and `CD74`.
+
+Cluster 6 expressed genes including `TNFRSF13B`, `BANK1`, `BLNK`, `FCRLA` and `IGLL5`, consistent with a mature or activated/memory-associated B-cell profile.
+
+Cluster 7 expressed `TCL1A`, `TNFRSF13C`, `BLK`, `CD79A`, `CD79B` and `MS4A1`, suggesting a more naive B-cell-associated profile.
 
 These assignments remain provisional and should be validated using a broader marker panel.
-Monocyte populations
+
+### Monocyte populations
+
 Clusters 2 and 3 showed prominent monocyte-associated transcriptional profiles.
 
-Cluster 2 expressed CLEC5A, VCAN, S100A8, CD14, IL1B and OSM, supporting a classical and inflammatory monocyte-associated identity.
+Cluster 2 expressed `CLEC5A`, `VCAN`, `S100A8`, `CD14`, `IL1B` and `OSM`, supporting a classical and inflammatory monocyte-associated identity.
 
-Cluster 3 showed strong expression of CCL8, CCL2, CXCL10, CXCL11, IDO1, APOBEC3A, IL1RN, ISG15 and IFITM3.
+Cluster 3 showed strong expression of `CCL8`, `CCL2`, `CXCL10`, `CXCL11`, `IDO1`, `APOBEC3A`, `IL1RN`, `ISG15` and `IFITM3`.
 
 This profile suggests an interferon-responsive inflammatory monocyte state.
 
-Clusters 10 and 11 showed expression of markers associated with FCGR3A-positive monocytes, including FCGR3A, MS4A7, MS4A4A, LST1 and AIF1.
+Clusters 10 and 11 showed expression of markers associated with FCGR3A-positive monocytes, including `FCGR3A`, `MS4A7`, `MS4A4A`, `LST1` and `AIF1`.
 
-Cluster 10 additionally expressed CXCL10, CH25H, APOBEC3A, C1QA and C1QB, suggesting an activated or interferon-associated transcriptional profile.
+Cluster 10 additionally expressed `CXCL10`, `CH25H`, `APOBEC3A`, `C1QA` and `C1QB`, suggesting an activated or interferon-associated transcriptional profile.
 
-Cluster 11 showed a more prominent SIGLEC10, TIMP1, CXCL16 and LST1 profile.
+Cluster 11 showed a more prominent `SIGLEC10`, `TIMP1`, `CXCL16` and `LST1` profile.
 
 These clusters are provisionally characterized as FCGR3A-positive monocyte-associated populations, with differences in their transcriptional states.
-Dendritic-cell-associated populations
-Cluster 14 expressed genes including FCER1A, CCL22, FSCN1, IDO1, HLA-DRA and CXCL10.
+
+### Dendritic-cell-associated populations
+
+Cluster 14 expressed genes including `FCER1A`, `CCL22`, `FSCN1`, `IDO1`, `HLA-DRA` and `CXCL10`.
 
 These markers suggest an antigen-presenting or dendritic-cell-associated population with an activated transcriptional profile. Its precise identity requires further validation.
 
-Cluster 15 showed expression of CLEC4C, LILRA4, PLD4, DNASE1L3 and PTGDS, supporting a provisional plasmacytoid dendritic-cell identity.
+Cluster 15 showed expression of `CLEC4C`, `LILRA4`, `PLD4`, `DNASE1L3` and `PTGDS`, supporting a provisional plasmacytoid dendritic-cell identity.
 
-Cluster 12 expressed MIR155HG, CD70, CD83, HLA-DQA1, SPIB and NR4A1, indicating an activated antigen-presenting-cell-associated transcriptional profile. Its exact identity remains unresolved.
-Platelet-associated population
+Cluster 12 expressed `MIR155HG`, `CD70`, `CD83`, `HLA-DQA1`, `SPIB` and `NR4A1`, indicating an activated antigen-presenting-cell-associated transcriptional profile. Its exact identity remains unresolved.
+
+### Platelet-associated population
+
 Cluster 13 showed strong expression of platelet-associated genes, including:
-- PPBP
-- PF4
-- GP9
-- CLEC1B
-- TUBB1
-- SDPR
-- TREML1
+
+- `PPBP`
+- `PF4`
+- `GP9`
+- `CLEC1B`
+- `TUBB1`
+- `SDPR`
+- `TREML1`
+
 This marker combination supports a platelet-associated identity.
-Erythroid-associated population
-Cluster 16 was characterized by strong expression of haemoglobin and erythroid-associated genes, including HBA1, HBA2, HBB, ALAS2, AHSP and CA1.
+
+### Erythroid-associated population
+
+Cluster 16 was characterized by strong expression of haemoglobin and erythroid-associated genes, including `HBA1`, `HBA2`, `HBB`, `ALAS2`, `AHSP` and `CA1`.
 
 This profile suggests an erythroid-associated population.
-Cluster 17
-Cluster 17 contained only 20 cells and expressed genes including GATA2, PRSS57, TPSAB1, LYL1 and HHEX.
+
+### Cluster 17
+
+Cluster 17 contained only 20 cells and expressed genes including `GATA2`, `PRSS57`, `TPSAB1`, `LYL1` and `HHEX`.
 
 Given its small size and mixed marker profile, a definitive identity cannot be assigned from the available evidence. This cluster requires additional investigation before any biological interpretation.
-7.4 Relationship between cell identity and stimulation-associated transcriptional states
+
+## 7.4 Relationship between cell identity and stimulation-associated transcriptional states
+
 An important observation from the combined marker and condition-composition analyses was that some clusters with similar broad lineage-associated markers showed different experimental-condition distributions.
 
-For example, clusters 0 and 1 both showed T-cell-associated markers, but cluster 0 was predominantly composed of control cells, whereas cluster 1 was strongly enriched for IFN-β-stimulated cells. Cluster 1 also expressed interferon-associated genes such as IFI6, ISG15 and IFIT3.
+For example, clusters 0 and 1 both showed T-cell-associated markers, but cluster 0 was predominantly composed of control cells, whereas cluster 1 was strongly enriched for IFN-β-stimulated cells. Cluster 1 also expressed interferon-associated genes such as `IFI6`, `ISG15` and `IFIT3`.
 
 A similar pattern was observed among monocyte-associated clusters. Cluster 2 was predominantly composed of control cells and expressed classical monocyte-associated markers, whereas cluster 3 was strongly enriched for IFN-β-stimulated cells and showed elevated expression of inflammatory and interferon-associated genes.
 
 These observations suggest that stimulation-associated transcriptional states may contribute to the separation of cells within broad immune-cell lineages.
 
 However, these findings do not establish that stimulation creates new cell types. The clusters may represent different activation or response states within existing populations.
-7.5 Annotation limitations
+
+## 7.5 Annotation limitations
+
 The marker analysis provides preliminary evidence for the identities of several broad immune-cell populations. However, the current analysis does not establish a definitive cell-type annotation for every Leiden cluster.
 
 Several limitations should be considered:
+
 1. Cluster-marker rankings were obtained through cell-level statistical comparisons and do not account for donor-level biological replication.
 2. Some clusters show mixed lineage and activation-associated markers.
 3. Interferon-associated gene expression may distinguish stimulated and unstimulated states within the same broad immune-cell lineage.
 4. Small clusters, particularly cluster 17, require additional validation.
 5. The Leiden cluster labels represent computationally identified groups and do not independently establish distinct biological cell types.
+
 Accordingly, the cluster identities described here are provisional transcriptional interpretations. A final annotation table should be established only after reviewing the complete marker profiles, marker dot plots and condition distributions.
 
 The current analysis therefore distinguishes between broad lineage identity and stimulation-associated transcriptional state rather than treating every Leiden cluster as a separate cell type.
-8. Cell-type composition analysis
-8.1 Objective
+
+---
+
+# 8. Cell-type composition analysis
+
+## 8.1 Objective
+
 The cell-composition analysis investigated whether the relative representation of annotated cell populations differed between control and IFN-β-stimulated conditions.
 
 The analysis used 24,526 singlet cells from eight donors:
+
 - Control: 12,238 cells
 - IFN-β: 12,288 cells
+
 Two complementary approaches were used:
+
 1. Comparison of provisional cell-type proportions across the two experimental conditions.
 2. Paired donor-level comparison of broader cell lineages to assess whether composition differences were consistent across biological replicates.
+
 Because the experimental design was paired, statistical comparisons were performed using donor-level measurements rather than treating individual cells as independent observations.
-8.2 Cell-type composition across experimental conditions
+
+## 8.2 Cell-type composition across experimental conditions
+
 The number of cells assigned to each provisional cell type was calculated separately for control and IFN-β conditions.
 
 The percentage of each cell type was calculated relative to the total number of cells in its respective condition:
 
-\(\text{Cell-type proportion} = \frac{\text{Number of cells assigned to the cell type}}{\text{Total cells in the condition}}\times 100\%\)
+\[
+\text{Cell-type proportion} =
+\frac{\text{Number of cells assigned to the cell type}}
+{\text{Total cells in the condition}}
+\times 100
+\]
 
 A stacked bar chart was generated to visualize the relative distribution of provisional cell types across the two conditions.
 
-Figure 8.1. Cell-type composition across experimental conditions
+**Figure 8.1. Cell-type composition across experimental conditions**
+
+![Cell-type composition across experimental conditions](../figures/analysis/celltype_composition_by_condition.png)
 
 The visualization showed substantial differences in the relative representation of several transcriptionally defined populations.
 
 For example:
+
 - IFN-responsive CD4 T cells represented 33.22% of IFN-β cells compared with 0.43% of control cells.
 - Classical monocytes represented 0.11% of IFN-β cells compared with 25.78% of control cells.
 - Activated inflammatory monocytes represented 22.46% of IFN-β cells compared with 0.11% of control cells.
 - Naive B-cell annotations represented 0.31% of IFN-β cells compared with 8.57% of control cells.
+
 These differences indicate that the distribution of cells across transcriptionally defined clusters was strongly associated with stimulation condition.
 
 However, these annotations include activation-associated transcriptional states. Consequently, differences in annotated cell-type percentages do not necessarily represent changes in the abundance of stable biological cell lineages.
 
 The stacked bar chart was therefore interpreted descriptively, and donor-level comparisons were performed using broader lineage categories.
 
-Figure 8.2. Distribution of cells across Leiden clusters by condition
+**Figure 8.2. Distribution of cells across Leiden clusters by condition**
 
-8.3 Grouping Leiden clusters into broad cell lineages
+![Condition composition across Leiden clusters](../figures/analysis/condition_composition_by_cluster.png)
+
+## 8.3 Grouping Leiden clusters into broad cell lineages
+
 To examine composition at a broader biological level, the 18 Leiden clusters were mapped to ten broad categories:
+
 - T cells
 - B cells
 - Monocytes
@@ -714,6 +959,7 @@ To examine composition at a broader biological level, the 18 Leiden clusters wer
 - Erythroid cells
 - Unresolved
 - Unresolved antigen-presenting cells
+
 Clusters representing different activation states of the same broad lineage were grouped together. For example, clusters 2, 3, 10 and 11 were grouped as monocytes, while clusters 0, 1, 4 and 8 were grouped as T cells.
 
 The grouping was intended to distinguish broader cellular identity from stimulation-associated transcriptional states.
@@ -721,49 +967,71 @@ The grouping was intended to distinguish broader cellular identity from stimulat
 For each donor-condition combination, the number of cells belonging to each broad lineage was counted. Percentages were calculated relative to the total number of cells from that donor under that condition.
 
 This generated 16 donor-condition samples, representing eight donors measured in both control and IFN-β conditions.
-8.4 Paired donor-level composition analysis
+
+## 8.4 Paired donor-level composition analysis
+
 To account for inter-donor variability, composition differences were calculated separately for each donor.
 
 For every broad lineage, the paired difference was calculated as:
 
-\(\Delta_{i}=p_{\mathrm{IFN-\beta},i}-p_{\mathrm{control},i}\)
+\[
+\Delta_i =
+p_{\mathrm{IFN-\beta},i}
+-
+p_{\mathrm{control},i}
+\]
 
 A positive value indicates an increase in relative representation following IFN-β stimulation, whereas a negative value indicates a decrease.
 
 The resulting paired differences were evaluated using a two-sided Wilcoxon signed-rank test across the eight donors.
 
 Benjamini–Hochberg correction was applied across the ten broad-lineage comparisons to account for multiple testing.
-Visualization of paired donor differences
-Figure 8.3. Paired donor-level cell-composition differences
+
+### Visualization of paired donor differences
+
+**Figure 8.3. Paired donor-level cell-composition differences**
+
+![Paired donor-level cell-composition differences](../figures/analysis/paired_donor_cell_composition_differences.png)
 
 The plot displays the difference in percentage points for each donor and broad lineage. Each donor is represented separately, and the vertical reference line at zero indicates no change between conditions.
 
 The visualization allows the consistency and direction of composition changes to be assessed across donors.
 
 Two patterns were particularly consistent:
+
 - Dendritic-cell proportions increased in all eight donors.
 - Monocyte proportions decreased in all eight donors.
+
 The remaining lineages showed more variable changes across donors.
-8.5 Statistical results
+
+## 8.5 Statistical results
+
 Two broad lineages showed statistically significant paired differences after Benjamini–Hochberg correction.
-Broad lineage	Mean difference (percentage points)	Median difference (percentage points)	Donors increased	Donors decreased	Adjusted p-value
-Dendritic cells	+1.644	+1.443	8	0	0.0391
-Monocytes	−3.471	−2.058	0	8	0.0391
+
+| Broad lineage | Mean difference (percentage points) | Median difference (percentage points) | Donors increased | Donors decreased | Adjusted p-value |
+|---|---:|---:|---:|---:|---:|
+| Dendritic cells | +1.644 | +1.443 | 8 | 0 | 0.0391 |
+| Monocytes | −3.471 | −2.058 | 0 | 8 | 0.0391 |
+
 The dendritic-cell proportion increased by a mean of 1.644 percentage points across donors. All eight donors showed an increase, with individual differences ranging from +0.858 to +2.863 percentage points.
 
 In contrast, the monocyte proportion decreased by a mean of 3.471 percentage points. All eight donors showed a decrease, with individual differences ranging from −9.796 to −0.352 percentage points.
 
 The remaining eight broad lineages did not show statistically significant differences after multiple-testing correction.
-Broad lineage	Mean difference (percentage points)	Adjusted p-value
-B cells	+0.491	0.3255
-Erythroid cells	+0.112	0.4464
-NK cells	+0.125	0.8247
-Plasmacytoid dendritic cells	+0.372	0.2734
-Platelets	+0.148	0.3255
-T cells	−0.054	1.0000
-Unresolved	+0.693	0.2604
-Unresolved antigen-presenting cells	−0.061	0.4785
-8.6 Interpretation
+
+| Broad lineage | Mean difference (percentage points) | Adjusted p-value |
+|---|---:|---:|
+| B cells | +0.491 | 0.3255 |
+| Erythroid cells | +0.112 | 0.4464 |
+| NK cells | +0.125 | 0.8247 |
+| Plasmacytoid dendritic cells | +0.372 | 0.2734 |
+| Platelets | +0.148 | 0.3255 |
+| T cells | −0.054 | 1.0000 |
+| Unresolved | +0.693 | 0.2604 |
+| Unresolved antigen-presenting cells | −0.061 | 0.4785 |
+
+## 8.6 Interpretation
+
 The paired donor-level analysis identified a consistent increase in the relative representation of dendritic cells and a consistent decrease in the relative representation of monocytes following IFN-β stimulation.
 
 Both differences remained statistically significant after correction for multiple comparisons.
@@ -775,27 +1043,44 @@ However, these results describe changes in relative cell composition rather than
 Furthermore, IFN-β stimulation can alter gene-expression profiles within existing cell populations. Such changes may influence clustering and provisional cell-type annotation.
 
 Therefore, the results should be interpreted as differences in the relative representation of annotated PBMC populations rather than definitive evidence of cellular expansion, depletion or lineage conversion.
-8.7 Limitations
+
+## 8.7 Limitations
+
 The following limitations should be considered when interpreting the composition analysis:
-- Limited number of biological replicates: The statistical analysis included eight paired donors, which limits statistical power.
-- Relative proportions: The analysis measured percentages rather than absolute cell counts and cannot establish absolute changes in population abundance.
-- Compositional effects: Changes in the relative representation of one lineage can affect the proportions of other lineages.
-- Provisional cell-type annotations: Some Leiden clusters represent activation-associated transcriptional states, and their biological identities are not fully resolved.
-- Stimulation-associated clustering: IFN-β-induced gene-expression changes may influence cluster assignments and apparent cell-type composition.
+
+- **Limited number of biological replicates:** The statistical analysis included eight paired donors, which limits statistical power.
+- **Relative proportions:** The analysis measured percentages rather than absolute cell counts and cannot establish absolute changes in population abundance.
+- **Compositional effects:** Changes in the relative representation of one lineage can affect the proportions of other lineages.
+- **Provisional cell-type annotations:** Some Leiden clusters represent activation-associated transcriptional states, and their biological identities are not fully resolved.
+- **Stimulation-associated clustering:** IFN-β-induced gene-expression changes may influence cluster assignments and apparent cell-type composition.
+
 Consequently, the composition results should be interpreted alongside the marker-gene and pseudobulk differential-expression analyses.
-8.8 Outputs
+
+## 8.8 Outputs
+
 The following figures and tables were generated during this analysis.
 
-Figures
-- celltype_composition_by_condition.png
-- condition_composition_by_cluster.png
-- paired_donor_cell_composition_differences.png
-Tables
-- donor_level_celltype_composition.csv
-- cell_composition_sample_percentages_current.csv
-- cell_composition_paired_differences_current.csv
-- cell_composition_paired_summary_current.csv
-- cell_composition_wilcoxon_results_current.csv
+### Figures
+
+- `celltype_composition_by_condition.png`
+- `condition_composition_by_cluster.png`
+- `paired_donor_cell_composition_differences.png`
+
+### Tables
+
+- `donor_level_celltype_composition.csv`
+- `cell_composition_sample_percentages_current.csv`
+- `cell_composition_paired_differences_current.csv`
+- `cell_composition_paired_summary_current.csv`
+- `cell_composition_wilcoxon_results_current.csv`
+
+
+
+
+
+
+
+
 # 9. Pseudobulk count aggregation
 
 ## 9.1 Rationale

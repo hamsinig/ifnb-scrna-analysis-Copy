@@ -628,15 +628,16 @@ Three visualizations were generated:
 
 **Figure 6.2. UMAP coloured by experimental condition**
 
-![UMAP by condition](../notebooks/figures/umap_condition.png)
+![UMAP by condition](../figures/analysis/umap_condition.png)
 
 **Figure 6.3. UMAP coloured by donor identity**
 
-![UMAP by donor](../notebooks/figures/umap_donor.png)
+![UMAP by donor](../figures/analysis/umap_donor.png)
+
 
 **Figure 6.4. UMAP coloured by Leiden cluster**
 
-![UMAP by Leiden cluster](../notebooks/figures/umap_leiden.png)
+![UMAP by Leiden cluster](../figures/analysis/umap_leiden.png)
 
 The condition-coloured UMAP showed several regions enriched for either IFN-β-stimulated or control cells, alongside regions containing cells from both conditions.
 

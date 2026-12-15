@@ -367,39 +367,38 @@ Two metrics were used for outlier detection:
 
 Both metrics were transformed using the natural logarithm after adding one:
 
-\[
+$$
 x_{\log} = \log(1+x)
-\]
+$$
 
 The transformation was applied to reduce the influence of right-skewed distributions and extreme observations.
 
 For each condition and each QC metric, the median and median absolute deviation were calculated. MAD was defined as:
 
-\[
+$$
 \mathrm{MAD} =
 \operatorname{median}
 \left(
 |x_i-\operatorname{median}(x)|
 \right)
-\]
-
+$$
 Lower and upper thresholds were then calculated using five times the MAD:
 
-\[
+$$
 L = \operatorname{median}(x)-5\times\mathrm{MAD}
-\]
+$$
 
-\[
+$$
 U = \operatorname{median}(x)+5\times\mathrm{MAD}
-\]
+$$
 
 A cell was flagged as an outlier if its log-transformed QC metric fell below the lower threshold or exceeded the upper threshold.
 
 The thresholds were subsequently transformed back to the original measurement scale using the inverse transformation:
 
-\[
+$$
 x = \exp(x_{\log})-1
-\]
+$$
 
 The resulting condition-specific thresholds were:
 
@@ -441,10 +440,9 @@ For each gene, the number of retained cells with a non-zero expression count was
 
 The filtering criterion was therefore:
 
-\[
+$$
 n_{\mathrm{cells}}(g) \geq 3
-\]
-
+$$
 This step removed genes with extremely low detection prevalence, reducing the number of features carried into downstream analysis.
 
 The resulting gene-filtering summary was:
@@ -542,17 +540,17 @@ Following quality control and singlet selection, the dataset contained 24,526 ce
 
 For exploratory single-cell analysis, the raw counts were restored to the main expression matrix (`X`) and normalized using library-size normalization. Each cell was scaled to a target total of 10,000 counts:
 
-\[
+$$
 X'_{ij} =
 \frac{X_{ij}}{\sum_j X_{ij}}
 \times 10{,}000
-\]
+$$
 
 A natural logarithmic transformation using `log1p` was subsequently applied:
 
-\[
-X''_{ij} = \log(1+X'_{ij})
-\]
+$$
+X''_{ij} = \log(1 + X'_{ij})
+$$
 
 The resulting matrix contained log-normalized expression values stored as `float32`, while the original count layer remained unchanged as `int32`.
 
@@ -914,13 +912,12 @@ The number of cells assigned to each provisional cell type was calculated separa
 
 The percentage of each cell type was calculated relative to the total number of cells in its respective condition:
 
-\[
+$$
 \text{Cell-type proportion} =
 \frac{\text{Number of cells assigned to the cell type}}
 {\text{Total cells in the condition}}
 \times 100
-\]
-
+$$
 A stacked bar chart was generated to visualize the relative distribution of provisional cell types across the two conditions.
 
 **Figure 8.1. Cell-type composition across experimental conditions**
@@ -975,12 +972,9 @@ To account for inter-donor variability, composition differences were calculated 
 
 For every broad lineage, the paired difference was calculated as:
 
-\[
-\Delta_i =
-p_{\mathrm{IFN-\beta},i}
--
-p_{\mathrm{control},i}
-\]
+$$
+\Delta_i = p_{\mathrm{IFN-\beta},i} - p_{\mathrm{control},i}
+$$]
 
 A positive value indicates an increase in relative representation following IFN-β stimulation, whereas a negative value indicates a decrease.
 

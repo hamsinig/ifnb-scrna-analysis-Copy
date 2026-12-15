@@ -880,7 +880,7 @@ A stacked bar chart was generated to visualize the relative distribution of prov
 
 **Figure 8.1. Cell-type composition across experimental conditions**
 
-![Cell-type composition across experimental conditions](figures/analysis/celltype_composition_by_condition.png)
+![Cell-type composition across experimental conditions](../figures/analysis/celltype_composition_by_condition.png)
 
 The visualization showed substantial differences in the relative representation of several transcriptionally defined populations.
 
@@ -943,7 +943,7 @@ Benjamini–Hochberg correction was applied across the ten broad-lineage compari
 
 **Figure 8.2. Paired donor-level cell-composition differences**
 
-![Paired donor-level cell-composition differences](figures/analysis/paired_donor_cell_composition_differences.png)
+![Cell-type ![Paired donor-level cell-composition differences](../figures/analysis/paired_donor_cell_composition_differences.png) across experimental conditions](../figures/analysis/celltype_composition_by_condition.png)
 
 The plot displays the difference in percentage points for each donor and broad lineage. Each donor is represented separately, and the vertical reference line at zero indicates no change between conditions.
 

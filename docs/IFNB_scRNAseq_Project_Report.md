@@ -377,19 +377,20 @@ For each condition and each QC metric, the median and median absolute deviation 
 
 $$
 \mathrm{MAD} =
-\operatorname{median}
+\mathrm{median}
 \left(
-|x_i-\operatorname{median}(x)|
+|x_i-\mathrm{median}(x)|
 \right)
 $$
+
 Lower and upper thresholds were then calculated using five times the MAD:
 
 $$
-L = \operatorname{median}(x)-5\times\mathrm{MAD}
+L = \mathrm{median}(x)-5\times\mathrm{MAD}
 $$
 
 $$
-U = \operatorname{median}(x)+5\times\mathrm{MAD}
+U = \mathrm{median}(x)+5\times\mathrm{MAD}
 $$
 
 A cell was flagged as an outlier if its log-transformed QC metric fell below the lower threshold or exceeded the upper threshold.
@@ -549,7 +550,7 @@ $$
 A natural logarithmic transformation using `log1p` was subsequently applied:
 
 $$
-X''_{ij} = \log(1 + X'_{ij})
+X''_{ij} = \log(1+X'_{ij})
 $$
 
 The resulting matrix contained log-normalized expression values stored as `float32`, while the original count layer remained unchanged as `int32`.
@@ -973,8 +974,11 @@ To account for inter-donor variability, composition differences were calculated 
 For every broad lineage, the paired difference was calculated as:
 
 $$
-\Delta_i = p_{\mathrm{IFN-\beta},i} - p_{\mathrm{control},i}
-$$]
+\Delta_i =
+p_{\mathrm{IFN-\beta},i}
+-
+p_{\mathrm{control},i}
+$$
 
 A positive value indicates an increase in relative representation following IFN-β stimulation, whereas a negative value indicates a decrease.
 

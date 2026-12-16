@@ -913,12 +913,13 @@ The number of cells assigned to each provisional cell type was calculated separa
 
 The percentage of each cell type was calculated relative to the total number of cells in its respective condition:
 
-```math
+\[
 \text{Cell-type proportion} =
 \frac{\text{Number of cells assigned to the cell type}}
 {\text{Total cells in the condition}}
 \times 100
-```
+\]
+
 A stacked bar chart was generated to visualize the relative distribution of provisional cell types across the two conditions.
 
 **Figure 8.1. Cell-type composition across experimental conditions**
@@ -929,14 +930,17 @@ The visualization showed substantial differences in the relative representation 
 
 For example:
 
-- IFN-responsive CD4 T cells represented 33.22% of IFN-β cells compared with 0.43% of control cells.
-- Classical monocytes represented 0.11% of IFN-β cells compared with 25.78% of control cells.
-- Activated inflammatory monocytes represented 22.46% of IFN-β cells compared with 0.11% of control cells.
-- Naive B-cell annotations represented 0.31% of IFN-β cells compared with 8.57% of control cells.
+- IFN-responsive T cells represented 33.22% of IFN-β cells compared with 0.43% of control cells.
+- IFN-activated classical monocytes represented 22.46% of IFN-β cells compared with 0.11% of control cells.
+- Classical/inflammatory monocytes represented 0.11% of IFN-β cells compared with 25.78% of control cells.
+- IFN-responsive B cells represented 9.28% of IFN-β cells compared with 0.72% of control cells.
+- NK cells represented 7.39% of IFN-β cells and 7.25% of control cells.
 
-These differences indicate that the distribution of cells across transcriptionally defined clusters was strongly associated with stimulation condition.
+These differences indicate substantial shifts in the distribution of transcriptionally defined cell populations following IFN-β stimulation.
 
-However, these annotations include activation-associated transcriptional states. Consequently, differences in annotated cell-type percentages do not necessarily represent changes in the abundance of stable biological cell lineages.
+However, several provisional annotations represent activation-associated transcriptional states rather than distinct, stable biological lineages. For example, IFN-responsive populations may reflect changes in gene expression within existing cell populations.
+
+Consequently, differences in provisional cell-type percentages do not necessarily indicate changes in the abundance of stable biological cell lineages.
 
 The stacked bar chart was therefore interpreted descriptively, and donor-level comparisons were performed using broader lineage categories.
 
@@ -946,22 +950,39 @@ The stacked bar chart was therefore interpreted descriptively, and donor-level c
 
 ## 8.3 Grouping Leiden clusters into broad cell lineages
 
-To examine composition at a broader biological level, the 18 Leiden clusters were mapped to ten broad categories:
+To examine composition at a broader biological level, the 18 Leiden clusters were mapped to nine broad categories:
 
 - T cells
 - B cells
 - Monocytes
 - NK cells
-- Dendritic cells
 - Plasmacytoid dendritic cells
 - Platelets
 - Erythroid cells
 - Unresolved
 - Unresolved antigen-presenting cells
 
-Clusters representing different activation states of the same broad lineage were grouped together. For example, clusters 2, 3, 10 and 11 were grouped as monocytes, while clusters 0, 1, 4 and 8 were grouped as T cells.
+Clusters representing different activation states of the same broad lineage were grouped together.
 
-The grouping was intended to distinguish broader cellular identity from stimulation-associated transcriptional states.
+The cluster assignments were:
+
+| Broad lineage | Leiden clusters |
+|---|---|
+| T cells | 0, 1, 4, 8 |
+| B cells | 6, 7 |
+| Monocytes | 2, 3, 10, 11, 14 |
+| NK cells | 5 |
+| Unresolved | 9, 17 |
+| Unresolved antigen-presenting cells | 12 |
+| Platelets | 13 |
+| Plasmacytoid dendritic cells | 15 |
+| Erythroid cells | 16 |
+
+Clusters 2, 3, 10, 11 and 14 were grouped as monocytes, while clusters 0, 1, 4 and 8 were grouped as T cells. Clusters 6 and 7 were grouped as B cells.
+
+Cluster 12 was retained as unresolved antigen-presenting cells because its identity was not sufficiently resolved for assignment to a more specific lineage.
+
+The grouping was intended to distinguish broader cellular identity from stimulation-associated transcriptional states while avoiding overly specific interpretations of uncertain clusters.
 
 For each donor-condition combination, the number of cells belonging to each broad lineage was counted. Percentages were calculated relative to the total number of cells from that donor under that condition.
 
@@ -973,18 +994,20 @@ To account for inter-donor variability, composition differences were calculated 
 
 For every broad lineage, the paired difference was calculated as:
 
-```math
+\[
 \Delta_i =
 p_{\mathrm{IFN-\beta},i}
 -
 p_{\mathrm{control},i}
-```
+\]
+
+where \(p\) represents the percentage of cells belonging to a particular broad lineage for donor \(i\).
 
 A positive value indicates an increase in relative representation following IFN-β stimulation, whereas a negative value indicates a decrease.
 
 The resulting paired differences were evaluated using a two-sided Wilcoxon signed-rank test across the eight donors.
 
-Benjamini–Hochberg correction was applied across the ten broad-lineage comparisons to account for multiple testing.
+Benjamini–Hochberg correction was applied across the nine broad-lineage comparisons to account for multiple testing.
 
 ### Visualization of paired donor differences
 
@@ -994,50 +1017,56 @@ Benjamini–Hochberg correction was applied across the ten broad-lineage compari
 
 The plot displays the difference in percentage points for each donor and broad lineage. Each donor is represented separately, and the vertical reference line at zero indicates no change between conditions.
 
-The visualization allows the consistency and direction of composition changes to be assessed across donors.
+The visualization allows the direction and variability of composition changes to be assessed across donors.
 
-Two patterns were particularly consistent:
+For example:
 
-- Dendritic-cell proportions increased in all eight donors.
-- Monocyte proportions decreased in all eight donors.
+- Monocyte proportions decreased in six donors and increased in two.
+- B-cell proportions increased in six donors and decreased in two.
+- Plasmacytoid dendritic-cell proportions increased in five donors and decreased in three.
+- Unresolved-cell proportions increased in six donors and decreased in two.
 
-The remaining lineages showed more variable changes across donors.
+These patterns describe the direction of observed changes but do not, by themselves, establish statistically significant differences.
 
 ## 8.5 Statistical results
 
-Two broad lineages showed statistically significant paired differences after Benjamini–Hochberg correction.
+The paired donor-level analysis did not identify any broad lineage with a statistically significant difference after Benjamini–Hochberg correction.
 
-| Broad lineage | Mean difference (percentage points) | Median difference (percentage points) | Donors increased | Donors decreased | Adjusted p-value |
-|---|---:|---:|---:|---:|---:|
-| Dendritic cells | +1.644 | +1.443 | 8 | 0 | 0.0391 |
-| Monocytes | −3.471 | −2.058 | 0 | 8 | 0.0391 |
-
-The dendritic-cell proportion increased by a mean of 1.644 percentage points across donors. All eight donors showed an increase, with individual differences ranging from +0.858 to +2.863 percentage points.
-
-In contrast, the monocyte proportion decreased by a mean of 3.471 percentage points. All eight donors showed a decrease, with individual differences ranging from −9.796 to −0.352 percentage points.
-
-The remaining eight broad lineages did not show statistically significant differences after multiple-testing correction.
+The results are summarized below.
 
 | Broad lineage | Mean difference (percentage points) | Adjusted p-value |
 |---|---:|---:|
-| B cells | +0.491 | 0.3255 |
-| Erythroid cells | +0.112 | 0.4464 |
-| NK cells | +0.125 | 0.8247 |
-| Plasmacytoid dendritic cells | +0.372 | 0.2734 |
-| Platelets | +0.148 | 0.3255 |
-| T cells | −0.054 | 1.0000 |
-| Unresolved | +0.693 | 0.2604 |
-| Unresolved antigen-presenting cells | −0.061 | 0.4785 |
+| Unresolved | +0.693 | 0.3516 |
+| Plasmacytoid dendritic cells | +0.372 | 0.3516 |
+| Monocytes | −1.827 | 0.3516 |
+| B cells | +0.491 | 0.3516 |
+| Platelets | +0.149 | 0.3516 |
+| Erythroid cells | +0.112 | 0.4688 |
+| Unresolved antigen-presenting cells | −0.061 | 0.4922 |
+| NK cells | +0.125 | 0.8350 |
+| T cells | −0.055 | 1.0000 |
+
+All adjusted p-values exceeded the significance threshold of 0.05.
+
+The largest mean decrease was observed in the monocyte proportion, with an average paired difference of −1.827 percentage points. However, this difference was not statistically significant after multiple-testing correction.
+
+The largest mean increase was observed in the unresolved category, with an average paired difference of +0.693 percentage points. This difference was also not statistically significant.
+
+Although several lineages showed directional changes across donors, the observed differences were not sufficiently consistent or statistically strong to establish significant changes in broad-lineage composition.
 
 ## 8.6 Interpretation
 
-The paired donor-level analysis identified a consistent increase in the relative representation of dendritic cells and a consistent decrease in the relative representation of monocytes following IFN-β stimulation.
+The paired donor-level analysis did not identify statistically significant differences in the relative representation of any of the nine broad PBMC lineages following IFN-β stimulation.
 
-Both differences remained statistically significant after correction for multiple comparisons.
+Although monocytes showed the largest mean decrease in relative representation, donor-level responses were variable. Similarly, increases in B-cell, plasmacytoid dendritic-cell and unresolved-cell proportions were observed, but these changes did not remain statistically significant after multiple-testing correction.
 
-The consistency across all eight donors suggests that these observed differences were not driven by a single individual.
+The contrast between the provisional cell-type composition and the broad-lineage analysis is important.
 
-However, these results describe changes in relative cell composition rather than absolute cell abundance. Because cell-type proportions are compositional, an increase in one population can influence the relative percentages of other populations even when their absolute cell numbers remain unchanged.
+The provisional annotations showed substantial differences between conditions, particularly among IFN-responsive T-cell, B-cell and monocyte populations. However, these differences may reflect stimulation-associated transcriptional states within existing cell populations rather than changes in the abundance of distinct biological lineages.
+
+Grouping clusters into broader lineages reduced the influence of these activation-associated distinctions and provided a more conservative assessment of cellular composition.
+
+These results describe changes in relative cell composition rather than absolute cell abundance. Because cell-type proportions are compositional, an increase in one population can influence the relative percentages of other populations even when their absolute cell numbers remain unchanged.
 
 Furthermore, IFN-β stimulation can alter gene-expression profiles within existing cell populations. Such changes may influence clustering and provisional cell-type annotation.
 
@@ -1052,6 +1081,7 @@ The following limitations should be considered when interpreting the composition
 - **Compositional effects:** Changes in the relative representation of one lineage can affect the proportions of other lineages.
 - **Provisional cell-type annotations:** Some Leiden clusters represent activation-associated transcriptional states, and their biological identities are not fully resolved.
 - **Stimulation-associated clustering:** IFN-β-induced gene-expression changes may influence cluster assignments and apparent cell-type composition.
+- **Broad-lineage aggregation:** Grouping transcriptionally distinct clusters into broader categories may conceal changes occurring within specific subpopulations.
 
 Consequently, the composition results should be interpreted alongside the marker-gene and pseudobulk differential-expression analyses.
 
@@ -1068,15 +1098,14 @@ The following figures and tables were generated during this analysis.
 ### Tables
 
 - `donor_level_celltype_composition.csv`
+- `celltype_condition_counts.csv`
+- `celltype_condition_percentages.csv`
+- `cluster_condition_counts.csv`
+- `cluster_condition_percentages.csv`
 - `cell_composition_sample_percentages_current.csv`
 - `cell_composition_paired_differences_current.csv`
 - `cell_composition_paired_summary_current.csv`
 - `cell_composition_wilcoxon_results_current.csv`
-
-
-
-
-
 
 
 

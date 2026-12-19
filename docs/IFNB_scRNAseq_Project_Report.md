@@ -992,6 +992,11 @@ The latest composition analysis generated the following outputs.
 
 - `donor_level_celltype_composition.csv`
 
+
+
+
+
+
 # 9. Pseudobulk count aggregation
 
 ## 9.1 Rationale

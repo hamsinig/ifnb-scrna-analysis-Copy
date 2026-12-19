@@ -693,7 +693,6 @@ These differences indicate that the transcriptional organization captured by Lei
 
 The resulting cluster structure was further investigated through marker-gene analysis.
 ---
-
 # 7. Marker-gene analysis and provisional cell-type characterization
 
 ## 7.1 Identification of cluster-marker genes
@@ -709,26 +708,20 @@ The analysis used:
 - Expression source: Full-gene log-normalized expression in `.raw`.
 - Multiple-testing correction: Benjamini–Hochberg procedure.
 
-A total of 289,890 cluster-gene comparisons were returned. Of these, 11,242 were positive markers with an adjusted p-value below 0.05 and a positive estimated log-fold change.
-
-The top 15 positive marker genes for each cluster were extracted and ranked by log-fold change.
+A total of 289,890 cluster-gene comparisons were returned. The top 15 positive marker genes for each cluster were extracted and ranked by log-fold change.
 
 The analysis generated:
 
 - `results/tables/all_cluster_marker_genes.csv`
 - `results/tables/top15_markers_per_cluster.csv`
 
-The complete marker table contained 270 selected entries, comprising 15 positive markers for each of the 18 Leiden clusters. For visualization, the five highest-ranked genes per cluster were selected from this existing table and plotted by their estimated log-fold changes.
-
-**Figure 7.2. Top five significant positive marker genes per Leiden cluster**
+**Figure 7.1. Top five marker genes per Leiden cluster**
 
 ![Top five marker genes per Leiden cluster](../figures/analysis/top5_marker_genes_per_cluster.png)
 
-The bars represent estimated log-fold changes for the selected genes. This plot summarizes cluster-marker rankings; it does not show absolute expression levels. The complete top-15 marker table is retained as a CSV output.
+The bars represent estimated log-fold changes for the selected genes. This plot summarizes cluster-marker rankings and does not show absolute expression levels.
 
-These results were used alongside the PBMC marker dot plot to investigate the possible identities of the clusters.
-
-An important limitation is that these marker comparisons were performed at the individual-cell level. Their statistical significance does not account for donor-level biological replication. They are therefore exploratory markers for cluster characterization and should not be interpreted as donor-aware differential-expression results.
+These results were considered alongside the canonical PBMC marker panel to investigate possible cluster identities.
 
 ## 7.2 Visualization of established PBMC markers
 
@@ -745,147 +738,82 @@ The marker panel included genes associated with:
 - Classical monocytes: `S100A8`, `S100A9`, `VCAN`
 - Non-classical monocytes: `FCGR3A`, `MS4A7`, `LILRB1`
 - Dendritic cells: `FCER1A`, `CD1C`, `CLEC10A`
-- Plasmacytoid dendritic cells: `GZMB`, `IL3RA`
+- Plasmacytoid dendritic cells: `CLEC4C`, `LILRA4`, `PLD4`, `DNASE1L3`, `TCF4`, `GZMB`, `IL3RA`
 - Platelets: `PPBP`, `PF4`
 
-The dot plot represented the fraction of cells expressing each marker through dot size and the mean expression within each cluster through dot colour.
+The dot plot represents the fraction of cells expressing each marker through dot size and the mean expression within each cluster through dot colour.
 
-**Figure 7.1. Expression of canonical PBMC lineage markers across Leiden clusters**
+**Figure 7.2. Expression of canonical PBMC lineage markers across Leiden clusters**
 
 ![Canonical PBMC marker dot plot](../figures/analysis/pbmc_marker_dotplot.png)
-
-The dot plot was used alongside the cluster-marker rankings to investigate the possible identities of the clusters.
-
-The marker dot plot was recovered from the saved output of the analysis notebook and exported as `figures/analysis/pbmc_marker_dotplot.png`. The top-five marker visualization was generated from the existing `top15_markers_per_cluster.csv` table and saved as `figures/analysis/top5_marker_genes_per_cluster.png`. Neither figure required rerunning marker identification.
 
 Marker combinations were considered rather than relying on individual genes to assign cell identities.
 
 ## 7.3 Provisional interpretation of cluster identities
 
-The combination of cluster-marker rankings and the PBMC marker dot plot provided preliminary evidence for several broad immune-cell populations.
+The cluster identities were interpreted using positive marker rankings, canonical PBMC marker panels and the distribution of cells across conditions.
 
-### T-cell populations
+| Leiden cluster | Cell count | Provisional interpretation |
+|---:|---:|---|
+| 0 | 4,492 | T cells |
+| 1 | 4,135 | IFN-responsive T cells |
+| 2 | 3,169 | Classical/inflammatory monocytes |
+| 3 | 2,774 | IFN-activated monocytes |
+| 4 | 2,248 | Cytotoxic lymphocytes (T/NK) |
+| 5 | 1,795 | NK cells |
+| 6 | 1,228 | IFN-responsive B cells |
+| 7 | 1,087 | B cells |
+| 8 | 800 | T-cell-associated population |
+| 9 | 759 | Unresolved |
+| 10 | 556 | IFN-responsive CD16+ monocytes |
+| 11 | 483 | CD16+ monocytes |
+| 12 | 310 | Activated antigen-presenting cells |
+| 13 | 294 | Platelets |
+| 14 | 188 | IFN-activated myeloid/APC-like cells |
+| 15 | 106 | Plasmacytoid dendritic cells |
+| 16 | 82 | Erythroid cells |
+| 17 | 20 | Unresolved rare population |
 
-Clusters 0 and 1 showed expression of T-cell-associated genes, including `CD3D`, `CD3E`, `LTB`, `CD27` and `IL7R`.
+Clusters 0 and 1 are supported as T-cell populations by their marker profiles. Cluster 1 is distinguished by strong interferon-associated expression and enrichment for IFN-β-stimulated cells.
 
-Cluster 0 showed a prominent T-cell-associated marker profile, including `CD3D`, `CD3E`, `LTB`, `MAL` and `CD27`.
+Clusters 2 and 3 both show monocyte-associated markers, but their expression profiles differ. Cluster 2 is associated with classical/inflammatory monocyte markers, whereas cluster 3 has a pronounced interferon-associated inflammatory profile.
 
-Cluster 1 also expressed T-cell-associated genes, including `GIMAP4`, `GIMAP5`, `CCR7` and `SELL`. In addition, it showed elevated expression of interferon-associated genes such as `IFI6`, `ISG15` and `IFIT3`.
+Cluster 4 expresses cytotoxic genes alongside CD8 T-cell-associated markers. It is retained as a separate cytotoxic lymphocyte population rather than being merged with the NK-cell cluster. Cluster 5 has a stronger NK-associated profile.
 
-This combination suggests a T-cell population with a prominent interferon-associated transcriptional state.
+Clusters 6 and 7 show B-cell-associated markers. Cluster 6 additionally displays an interferon-associated expression profile.
 
-Cluster 8 also showed T-cell-associated markers, including `CD8B`, `CCR7` and `CD27`. Its exact subtype requires further examination.
+Clusters 10 and 11 show CD16-positive monocyte-associated profiles. Cluster 10 additionally displays a pronounced interferon-associated signature.
 
-Cluster 9 was characterized by genes such as `HSPA6`, `HSPH1`, `NR4A2`, `GADD45A` and `GADD45G`, suggesting an activation- or stress-associated transcriptional state. Its lineage identity requires further validation.
+Cluster 12 shows antigen-presentation and activation-associated markers, but its precise lineage remains unresolved. Cluster 14 is retained as a separate activated myeloid/APC-like population rather than automatically being grouped with monocytes.
 
-Cluster 4 showed a cytotoxic T-cell-associated profile, with expression of `CD8A`, `CD8B`, `CCL5`, `NKG7`, `GZMB`, `GZMH`, `GZMK` and `EOMES`.
+Cluster 15 is supported as a plasmacytoid dendritic-cell population by its marker profile. Cluster 16 shows erythroid-associated markers.
 
-### NK-cell population
+Clusters 8, 9 and 17 are interpreted cautiously. Cluster 8 has T-cell-associated markers but its precise subtype is unresolved. Cluster 9 does not have a sufficiently clear lineage profile, while cluster 17 contains only 20 cells and remains unresolved.
 
-Cluster 5 showed strong expression of cytotoxic and NK-associated markers, including:
-
-- `GNLY`
-- `NKG7`
-- `GZMB`
-- `GZMA`
-- `PRF1`
-- `KLRC1`
-- `KLRF1`
-- `CD244`
-
-This marker combination supports a provisional NK-cell-associated identity for this cluster.
-
-### B-cell populations
-
-Clusters 6 and 7 showed strong expression of B-cell-associated markers, including `CD79A`, `CD79B`, `MS4A1`, `CD19` and `CD74`.
-
-Cluster 6 expressed genes including `TNFRSF13B`, `BANK1`, `BLNK`, `FCRLA` and `IGLL5`, consistent with a mature or activated/memory-associated B-cell profile.
-
-Cluster 7 expressed `TCL1A`, `TNFRSF13C`, `BLK`, `CD79A`, `CD79B` and `MS4A1`, suggesting a more naive B-cell-associated profile.
-
-These assignments remain provisional and should be validated using a broader marker panel.
-
-### Monocyte populations
-
-Clusters 2 and 3 showed prominent monocyte-associated transcriptional profiles.
-
-Cluster 2 expressed `CLEC5A`, `VCAN`, `S100A8`, `CD14`, `IL1B` and `OSM`, supporting a classical and inflammatory monocyte-associated identity.
-
-Cluster 3 showed strong expression of `CCL8`, `CCL2`, `CXCL10`, `CXCL11`, `IDO1`, `APOBEC3A`, `IL1RN`, `ISG15` and `IFITM3`.
-
-This profile suggests an interferon-responsive inflammatory monocyte state.
-
-Clusters 10 and 11 showed expression of markers associated with FCGR3A-positive monocytes, including `FCGR3A`, `MS4A7`, `MS4A4A`, `LST1` and `AIF1`.
-
-Cluster 10 additionally expressed `CXCL10`, `CH25H`, `APOBEC3A`, `C1QA` and `C1QB`, suggesting an activated or interferon-associated transcriptional profile.
-
-Cluster 11 showed a more prominent `SIGLEC10`, `TIMP1`, `CXCL16` and `LST1` profile.
-
-These clusters are provisionally characterized as FCGR3A-positive monocyte-associated populations, with differences in their transcriptional states.
-
-### Dendritic-cell-associated populations
-
-Cluster 14 expressed genes including `FCER1A`, `CCL22`, `FSCN1`, `IDO1`, `HLA-DRA` and `CXCL10`.
-
-These markers suggest an antigen-presenting or dendritic-cell-associated population with an activated transcriptional profile. Its precise identity requires further validation.
-
-Cluster 15 showed expression of `CLEC4C`, `LILRA4`, `PLD4`, `DNASE1L3` and `PTGDS`, supporting a provisional plasmacytoid dendritic-cell identity.
-
-Cluster 12 expressed `MIR155HG`, `CD70`, `CD83`, `HLA-DQA1`, `SPIB` and `NR4A1`, indicating an activated antigen-presenting-cell-associated transcriptional profile. Its exact identity remains unresolved.
-
-### Platelet-associated population
-
-Cluster 13 showed strong expression of platelet-associated genes, including:
-
-- `PPBP`
-- `PF4`
-- `GP9`
-- `CLEC1B`
-- `TUBB1`
-- `SDPR`
-- `TREML1`
-
-This marker combination supports a platelet-associated identity.
-
-### Erythroid-associated population
-
-Cluster 16 was characterized by strong expression of haemoglobin and erythroid-associated genes, including `HBA1`, `HBA2`, `HBB`, `ALAS2`, `AHSP` and `CA1`.
-
-This profile suggests an erythroid-associated population.
-
-### Cluster 17
-
-Cluster 17 contained only 20 cells and expressed genes including `GATA2`, `PRSS57`, `TPSAB1`, `LYL1` and `HHEX`.
-
-Given its small size and mixed marker profile, a definitive identity cannot be assigned from the available evidence. This cluster requires additional investigation before any biological interpretation.
+These assignments are provisional transcriptional interpretations. They do not establish that every cluster represents a distinct, stable cell type.
 
 ## 7.4 Relationship between cell identity and stimulation-associated transcriptional states
 
-An important observation from the combined marker and condition-composition analyses was that some clusters with similar broad lineage-associated markers showed different experimental-condition distributions.
+The condition distribution of clusters provides additional context for interpreting the marker profiles.
 
-For example, clusters 0 and 1 both showed T-cell-associated markers, but cluster 0 was predominantly composed of control cells, whereas cluster 1 was strongly enriched for IFN-β-stimulated cells. Cluster 1 also expressed interferon-associated genes such as `IFI6`, `ISG15` and `IFIT3`.
+Clusters 1, 3, 6 and 10 were strongly enriched for IFN-β-stimulated cells. In particular, clusters 1 and 3 showed strong interferon-associated expression alongside their respective T-cell and monocyte-associated profiles.
 
-A similar pattern was observed among monocyte-associated clusters. Cluster 2 was predominantly composed of control cells and expressed classical monocyte-associated markers, whereas cluster 3 was strongly enriched for IFN-β-stimulated cells and showed elevated expression of inflammatory and interferon-associated genes.
+These patterns are consistent with stimulation-associated transcriptional states occurring within broad immune-cell lineages.
 
-These observations suggest that stimulation-associated transcriptional states may contribute to the separation of cells within broad immune-cell lineages.
-
-However, these findings do not establish that stimulation creates new cell types. The clusters may represent different activation or response states within existing populations.
+Cluster composition alone does not demonstrate that IFN-β caused the formation or expansion of a new cell type. The observed separation may reflect changes in transcriptional state that influence neighbourhood construction and clustering.
 
 ## 7.5 Annotation limitations
 
-The marker analysis provides preliminary evidence for the identities of several broad immune-cell populations. However, the current analysis does not establish a definitive cell-type annotation for every Leiden cluster.
+The cluster annotations remain provisional for several reasons:
 
-Several limitations should be considered:
+1. Marker rankings were obtained from cell-level comparisons and do not account for donor-level biological replication.
+2. Several clusters contain both lineage-associated and activation-associated markers.
+3. IFN-β stimulation can change expression of genes used to identify cell populations, potentially affecting cluster boundaries.
+4. Cluster 8 has a T-cell-associated profile, but its precise subtype is not established.
+5. Clusters 12 and 14 show antigen-presentation/myeloid-associated profiles but should not be assigned to a more specific subtype without additional validation.
+6. Cluster 17 contains only 20 cells and remains unresolved.
 
-1. Cluster-marker rankings were obtained through cell-level statistical comparisons and do not account for donor-level biological replication.
-2. Some clusters show mixed lineage and activation-associated markers.
-3. Interferon-associated gene expression may distinguish stimulated and unstimulated states within the same broad immune-cell lineage.
-4. Small clusters, particularly cluster 17, require additional validation.
-5. The Leiden cluster labels represent computationally identified groups and do not independently establish distinct biological cell types.
-
-Accordingly, the cluster identities described here are provisional transcriptional interpretations. A final annotation table should be established only after reviewing the complete marker profiles, marker dot plots and condition distributions.
-
-The current analysis therefore distinguishes between broad lineage identity and stimulation-associated transcriptional state rather than treating every Leiden cluster as a separate cell type.
+The broad-lineage grouping used in Section 8 is therefore a pragmatic aggregation for exploratory composition analysis.
 
 ---
 
@@ -893,201 +821,166 @@ The current analysis therefore distinguishes between broad lineage identity and 
 
 ## 8.1 Objective
 
-The cell-composition analysis investigated whether the relative representation of annotated cell populations differed between control and IFN-β-stimulated conditions.
+The cell-composition analysis investigated whether the relative representation of annotated populations differed between control and IFN-β-stimulated conditions.
 
-The analysis used 24,526 singlet cells from eight donors:
+The analysis used 24,526 singlet cells from eight paired donors:
 
 - Control: 12,238 cells
 - IFN-β: 12,288 cells
 
-Two complementary approaches were used:
+Two complementary analyses were performed:
 
-1. Comparison of provisional cell-type proportions across the two experimental conditions.
-2. Paired donor-level comparison of broader cell lineages to assess whether composition differences were consistent across biological replicates.
+1. Descriptive comparison of provisional cell-type percentages across the two conditions.
+2. Paired donor-level comparison of broad cell-lineage categories, using each donor as the biological replicate.
 
-Because the experimental design was paired, statistical comparisons were performed using donor-level measurements rather than treating individual cells as independent observations.
+The donor-level analysis was used for statistical testing to avoid treating individual cells as independent biological replicates.
 
-## 8.2 Cell-type composition across experimental conditions
+## 8.2 Provisional cell-type composition across conditions
 
-The number of cells assigned to each provisional cell type was calculated separately for control and IFN-β conditions.
+The number of cells assigned to each provisional cluster annotation was counted separately for control and IFN-β conditions.
 
-The percentage of each cell type was calculated relative to the total number of cells in its respective condition:
+Percentages were calculated relative to the total number of singlet cells in the corresponding condition.
 
-\[
-\text{Cell-type proportion} =
-\frac{\text{Number of cells assigned to the cell type}}
-{\text{Total cells in the condition}}
-\times 100
-\]
-
-A stacked bar chart was generated to visualize the relative distribution of provisional cell types across the two conditions.
-
-**Figure 8.1. Cell-type composition across experimental conditions**
+**Figure 8.1. Provisional cell-type composition across experimental conditions**
 
 ![Cell-type composition across experimental conditions](../figures/analysis/celltype_composition_by_condition.png)
 
-The visualization showed substantial differences in the relative representation of several transcriptionally defined populations.
+The descriptive percentages showed substantial differences for several transcriptionally defined populations:
 
-For example:
+| Provisional population | IFN-β (%) | Control (%) |
+|---|---:|---:|
+| Activated antigen-presenting cells | 1.17 | 1.36 |
+| B cells | 0.31 | 8.57 |
+| CD16+ monocytes | 0.01 | 3.94 |
+| Classical/inflammatory monocytes | 0.11 | 25.78 |
+| Cytotoxic lymphocytes (T/NK) | 9.55 | 8.78 |
+| Erythroid cells | 0.39 | 0.28 |
+| IFN-activated monocytes | 22.46 | 0.11 |
+| IFN-activated myeloid/APC-like cells | 1.52 | 0.01 |
+| IFN-responsive B cells | 9.28 | 0.72 |
+| IFN-responsive CD16+ monocytes | 4.49 | 0.03 |
+| IFN-responsive T cells | 33.22 | 0.43 |
+| NK cells | 7.39 | 7.25 |
+| Plasmacytoid dendritic cells | 0.55 | 0.31 |
+| Platelets | 1.29 | 1.10 |
+| T cells | 2.11 | 34.59 |
+| T-cell-associated population | 2.74 | 3.78 |
+| Unresolved | 3.32 | 2.87 |
+| Unresolved rare population | 0.07 | 0.09 |
 
-- IFN-responsive T cells represented 33.22% of IFN-β cells compared with 0.43% of control cells.
-- IFN-activated classical monocytes represented 22.46% of IFN-β cells compared with 0.11% of control cells.
-- Classical/inflammatory monocytes represented 0.11% of IFN-β cells compared with 25.78% of control cells.
-- IFN-responsive B cells represented 9.28% of IFN-β cells compared with 0.72% of control cells.
-- NK cells represented 7.39% of IFN-β cells and 7.25% of control cells.
+The descriptive percentages show substantial differences in several IFN-associated provisional labels. For example, IFN-responsive T cells represent 33.22% of IFN-β cells compared with 0.43% of control cells. IFN-activated monocytes represent 22.46% of IFN-β cells compared with 0.11% of control cells.
 
-These differences indicate substantial shifts in the distribution of transcriptionally defined cell populations following IFN-β stimulation.
-
-However, several provisional annotations represent activation-associated transcriptional states rather than distinct, stable biological lineages. For example, IFN-responsive populations may reflect changes in gene expression within existing cell populations.
-
-Consequently, differences in provisional cell-type percentages do not necessarily indicate changes in the abundance of stable biological cell lineages.
-
-The stacked bar chart was therefore interpreted descriptively, and donor-level comparisons were performed using broader lineage categories.
+These values describe the distribution of the current provisional cluster labels. They should not automatically be interpreted as changes in the absolute abundance of stable cell types.
 
 **Figure 8.2. Distribution of cells across Leiden clusters by condition**
 
 ![Condition composition across Leiden clusters](../figures/analysis/condition_composition_by_cluster.png)
 
-## 8.3 Grouping Leiden clusters into broad cell lineages
+The cluster-level distribution provides context for the condition-associated separation observed in the UMAP and marker analyses. It does not, by itself, establish a change in absolute cell abundance.
 
-To examine composition at a broader biological level, the 18 Leiden clusters were mapped to nine broad categories:
+## 8.3 Grouping Leiden clusters into broad categories
 
-- T cells
-- B cells
-- Monocytes
-- NK cells
-- Plasmacytoid dendritic cells
-- Platelets
-- Erythroid cells
-- Unresolved
-- Unresolved antigen-presenting cells
+For paired donor-level analysis, Leiden clusters were grouped into 11 broad categories:
 
-Clusters representing different activation states of the same broad lineage were grouped together.
-
-The cluster assignments were:
-
-| Broad lineage | Leiden clusters |
+| Broad category | Leiden clusters |
 |---|---|
-| T cells | 0, 1, 4, 8 |
-| B cells | 6, 7 |
-| Monocytes | 2, 3, 10, 11, 14 |
+| T cells | 0, 1, 8 |
+| Cytotoxic lymphocytes | 4 |
 | NK cells | 5 |
-| Unresolved | 9, 17 |
+| B cells | 6, 7 |
+| Monocytes | 2, 3, 10, 11 |
+| Myeloid/APC-like cells | 14 |
 | Unresolved antigen-presenting cells | 12 |
 | Platelets | 13 |
 | Plasmacytoid dendritic cells | 15 |
 | Erythroid cells | 16 |
+| Unresolved | 9, 17 |
 
-Clusters 2, 3, 10, 11 and 14 were grouped as monocytes, while clusters 0, 1, 4 and 8 were grouped as T cells. Clusters 6 and 7 were grouped as B cells.
+Cluster 4 remains a separate cytotoxic-lymphocyte category, and cluster 14 remains a separate myeloid/APC-like category. Cluster 14 was not merged into the monocyte category.
 
-Cluster 12 was retained as unresolved antigen-presenting cells because its identity was not sufficiently resolved for assignment to a more specific lineage.
+For each donor-condition combination, the number of cells in each broad category was counted. Percentages were calculated relative to the total number of singlet cells from that donor in that condition.
 
-The grouping was intended to distinguish broader cellular identity from stimulation-associated transcriptional states while avoiding overly specific interpretations of uncertain clusters.
-
-For each donor-condition combination, the number of cells belonging to each broad lineage was counted. Percentages were calculated relative to the total number of cells from that donor under that condition.
-
-This generated 16 donor-condition samples, representing eight donors measured in both control and IFN-β conditions.
+This produced 16 donor-condition samples, representing eight donors measured under both conditions.
 
 ## 8.4 Paired donor-level composition analysis
 
-To account for inter-donor variability, composition differences were calculated separately for each donor.
+For each donor and broad category, the paired difference was calculated as:
 
-For every broad lineage, the paired difference was calculated as:
+**Difference = IFN-β percentage − Control percentage**
 
-\[
-\Delta_i =
-p_{\mathrm{IFN-\beta},i}
--
-p_{\mathrm{control},i}
-\]
+A positive difference indicates a higher relative proportion in the IFN-β condition, while a negative difference indicates a lower relative proportion. These are percentage-point differences, not fold changes.
 
-where \(p\) represents the percentage of cells belonging to a particular broad lineage for donor \(i\).
+The analysis generated eight paired observations for each of the 11 broad categories.
 
-A positive value indicates an increase in relative representation following IFN-β stimulation, whereas a negative value indicates a decrease.
-
-The resulting paired differences were evaluated using a two-sided Wilcoxon signed-rank test across the eight donors.
-
-Benjamini–Hochberg correction was applied across the nine broad-lineage comparisons to account for multiple testing.
-
-### Visualization of paired donor differences
+A two-sided Wilcoxon signed-rank test was applied to the donor-level paired differences. Benjamini–Hochberg correction was applied across the 11 category-level tests.
 
 **Figure 8.3. Paired donor-level cell-composition differences**
 
 ![Paired donor-level cell-composition differences](../figures/analysis/paired_donor_cell_composition_differences.png)
 
-The plot displays the difference in percentage points for each donor and broad lineage. Each donor is represented separately, and the vertical reference line at zero indicates no change between conditions.
-
-The visualization allows the direction and variability of composition changes to be assessed across donors.
-
-For example:
-
-- Monocyte proportions decreased in six donors and increased in two.
-- B-cell proportions increased in six donors and decreased in two.
-- Plasmacytoid dendritic-cell proportions increased in five donors and decreased in three.
-- Unresolved-cell proportions increased in six donors and decreased in two.
-
-These patterns describe the direction of observed changes but do not, by themselves, establish statistically significant differences.
+Each point represents one donor's IFN-β-minus-control difference for a broad category. The vertical reference line at zero indicates no difference in relative percentage between conditions.
 
 ## 8.5 Statistical results
 
-The paired donor-level analysis did not identify any broad lineage with a statistically significant difference after Benjamini–Hochberg correction.
+The paired donor-level analysis identified two broad categories with adjusted p-values below 0.05: monocytes and myeloid/APC-like cells.
 
-The results are summarized below.
+| Broad category | Mean difference (percentage points) | Donors increased | Donors decreased | Adjusted p-value |
+|---|---:|---:|---:|---:|
+| Monocytes | −3.471 | 0 | 8 | 0.0430 |
+| Myeloid/APC-like cells | +1.644 | 8 | 0 | 0.0430 |
+| Unresolved | +0.693 | 6 | 2 | 0.2865 |
+| Plasmacytoid dendritic cells | +0.372 | 5 | 3 | 0.3008 |
+| B cells | +0.491 | 6 | 2 | 0.3069 |
+| Platelets | +0.149 | 5 | 3 | 0.3069 |
+| T cells | −0.971 | 2 | 6 | 0.3069 |
+| Cytotoxic lymphocytes | +0.916 | 6 | 2 | 0.3438 |
+| Erythroid cells | +0.112 | 4 | 4 | 0.3819 |
+| Unresolved antigen-presenting cells | −0.061 | 3 | 5 | 0.4211 |
+| NK cells | +0.125 | 6 | 2 | 0.7422 |
 
-| Broad lineage | Mean difference (percentage points) | Adjusted p-value |
-|---|---:|---:|
-| Unresolved | +0.693 | 0.3516 |
-| Plasmacytoid dendritic cells | +0.372 | 0.3516 |
-| Monocytes | −1.827 | 0.3516 |
-| B cells | +0.491 | 0.3516 |
-| Platelets | +0.149 | 0.3516 |
-| Erythroid cells | +0.112 | 0.4688 |
-| Unresolved antigen-presenting cells | −0.061 | 0.4922 |
-| NK cells | +0.125 | 0.8350 |
-| T cells | −0.055 | 1.0000 |
+The monocyte category showed a mean decrease of 3.471 percentage points, with a decrease observed in all eight donors.
 
-All adjusted p-values exceeded the significance threshold of 0.05.
+The myeloid/APC-like category showed a mean increase of 1.644 percentage points, with an increase observed in all eight donors.
 
-The largest mean decrease was observed in the monocyte proportion, with an average paired difference of −1.827 percentage points. However, this difference was not statistically significant after multiple-testing correction.
+Both differences remained statistically significant after Benjamini–Hochberg correction (adjusted p = 0.0430).
 
-The largest mean increase was observed in the unresolved category, with an average paired difference of +0.693 percentage points. This difference was also not statistically significant.
-
-Although several lineages showed directional changes across donors, the observed differences were not sufficiently consistent or statistically strong to establish significant changes in broad-lineage composition.
+The other nine categories did not meet the adjusted significance threshold of 0.05. Their observed mean differences should therefore be treated as descriptive rather than statistically significant findings.
 
 ## 8.6 Interpretation
 
-The paired donor-level analysis did not identify statistically significant differences in the relative representation of any of the nine broad PBMC lineages following IFN-β stimulation.
+The paired donor-level analysis identified a lower relative proportion of cells assigned to the broad monocyte category and a higher relative proportion assigned to the myeloid/APC-like category following IFN-β stimulation.
 
-Although monocytes showed the largest mean decrease in relative representation, donor-level responses were variable. Similarly, increases in B-cell, plasmacytoid dendritic-cell and unresolved-cell proportions were observed, but these changes did not remain statistically significant after multiple-testing correction.
+Both patterns were directionally consistent across all eight donors and remained significant after multiple-testing correction.
 
-The contrast between the provisional cell-type composition and the broad-lineage analysis is important.
+These findings must be interpreted in light of the cluster definitions. The monocyte category includes clusters 2, 3, 10 and 11, while cluster 14 is kept separate as myeloid/APC-like.
 
-The provisional annotations showed substantial differences between conditions, particularly among IFN-responsive T-cell, B-cell and monocyte populations. However, these differences may reflect stimulation-associated transcriptional states within existing cell populations rather than changes in the abundance of distinct biological lineages.
+The increase in the myeloid/APC-like category may partly reflect the appearance or separation of an IFN-associated transcriptional state in the clustering analysis.
 
-Grouping clusters into broader lineages reduced the influence of these activation-associated distinctions and provided a more conservative assessment of cellular composition.
+The analysis measures relative proportions among the recovered singlet cells. It does not measure absolute cell counts in the original blood samples and cannot establish that monocytes were physically depleted or that myeloid/APC-like cells expanded.
 
-These results describe changes in relative cell composition rather than absolute cell abundance. Because cell-type proportions are compositional, an increase in one population can influence the relative percentages of other populations even when their absolute cell numbers remain unchanged.
+Because the proportions are compositional, a change in one category can also influence the relative percentages of other categories.
 
-Furthermore, IFN-β stimulation can alter gene-expression profiles within existing cell populations. Such changes may influence clustering and provisional cell-type annotation.
+The contrast between the provisional cell-type chart and the broad-category analysis is also important. Provisional labels distinguish several stimulation-associated transcriptional states, resulting in large differences between conditions. The broad-category analysis combines selected clusters by lineage or broad identity, but retains cytotoxic lymphocytes and myeloid/APC-like cells as separate categories.
 
-Therefore, the results should be interpreted as differences in the relative representation of annotated PBMC populations rather than definitive evidence of cellular expansion, depletion or lineage conversion.
+The results therefore depend on the cluster-to-category mapping and should be interpreted as an exploratory summary of relative representation.
 
 ## 8.7 Limitations
 
-The following limitations should be considered when interpreting the composition analysis:
+The following limitations apply to the composition analysis:
 
-- **Limited number of biological replicates:** The statistical analysis included eight paired donors, which limits statistical power.
-- **Relative proportions:** The analysis measured percentages rather than absolute cell counts and cannot establish absolute changes in population abundance.
-- **Compositional effects:** Changes in the relative representation of one lineage can affect the proportions of other lineages.
-- **Provisional cell-type annotations:** Some Leiden clusters represent activation-associated transcriptional states, and their biological identities are not fully resolved.
-- **Stimulation-associated clustering:** IFN-β-induced gene-expression changes may influence cluster assignments and apparent cell-type composition.
-- **Broad-lineage aggregation:** Grouping transcriptionally distinct clusters into broader categories may conceal changes occurring within specific subpopulations.
+- **Limited biological replication:** The paired tests include eight donors, limiting statistical power and precision.
+- **Relative rather than absolute abundance:** Percentages cannot establish absolute changes in cell numbers.
+- **Compositional effects:** A change in the relative proportion of one category affects the proportions of other categories.
+- **Provisional annotations:** Cluster identities are based on marker profiles and remain uncertain for some populations.
+- **Stimulation-associated clustering:** IFN-β-induced transcriptional changes may alter cluster assignments and therefore the apparent composition.
+- **Dependence on category mapping:** The paired results depend on the current grouping of Leiden clusters into 11 broad categories.
+- **Small clusters:** Rare populations, particularly cluster 17, are difficult to characterize confidently and contribute limited numbers of cells.
 
-Consequently, the composition results should be interpreted alongside the marker-gene and pseudobulk differential-expression analyses.
+The statistically significant results should therefore be described as differences in relative representation of the current broad categories, not as direct evidence of cellular depletion, expansion or lineage conversion.
 
 ## 8.8 Outputs
 
-The following figures and tables were generated during this analysis.
+The latest composition analysis generated the following outputs.
 
 ### Figures
 
@@ -1098,16 +991,6 @@ The following figures and tables were generated during this analysis.
 ### Tables
 
 - `donor_level_celltype_composition.csv`
-- `celltype_condition_counts.csv`
-- `celltype_condition_percentages.csv`
-- `cluster_condition_counts.csv`
-- `cluster_condition_percentages.csv`
-- `cell_composition_sample_percentages_current.csv`
-- `cell_composition_paired_differences_current.csv`
-- `cell_composition_paired_summary_current.csv`
-- `cell_composition_wilcoxon_results_current.csv`
-
-
 
 # 9. Pseudobulk count aggregation
 

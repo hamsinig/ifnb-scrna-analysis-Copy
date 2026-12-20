@@ -1,0 +1,169 @@
+donor_id,condition,broad_cell_type,cell_count,percentage
+101,IFN_beta,B cells,128,11.006018916595012
+101,IFN_beta,Cytotoxic lymphocytes,115,9.888220120378332
+101,IFN_beta,Erythroid cells,1,0.08598452278589853
+101,IFN_beta,Monocytes,382,32.84608770421324
+101,IFN_beta,Myeloid/APC-like cells,27,2.3215821152192606
+101,IFN_beta,NK cells,96,8.25451418744626
+101,IFN_beta,Plasmacytoid dendritic cells,9,0.7738607050730868
+101,IFN_beta,Platelets,12,1.0318142734307825
+101,IFN_beta,T cells,339,29.148753224419604
+101,IFN_beta,Unresolved,40,3.4393809114359417
+101,IFN_beta,Unresolved antigen-presenting cells,14,1.2037833190025795
+101,control,B cells,95,11.137162954279015
+101,control,Cytotoxic lymphocytes,64,7.502930832356388
+101,control,Erythroid cells,3,0.3516998827667058
+101,control,Monocytes,297,34.81828839390387
+101,control,NK cells,69,8.089097303634233
+101,control,Plasmacytoid dendritic cells,3,0.3516998827667058
+101,control,Platelets,9,1.0550996483001172
+101,control,T cells,272,31.887456037514657
+101,control,Unresolved,27,3.1652989449003512
+101,control,Unresolved antigen-presenting cells,14,1.6412661195779603
+107,IFN_beta,B cells,48,9.16030534351145
+107,IFN_beta,Cytotoxic lymphocytes,14,2.6717557251908395
+107,IFN_beta,Erythroid cells,1,0.19083969465648853
+107,IFN_beta,Monocytes,198,37.786259541984734
+107,IFN_beta,Myeloid/APC-like cells,15,2.8625954198473282
+107,IFN_beta,NK cells,46,8.778625954198473
+107,IFN_beta,Plasmacytoid dendritic cells,1,0.19083969465648853
+107,IFN_beta,Platelets,6,1.1450381679389312
+107,IFN_beta,T cells,165,31.48854961832061
+107,IFN_beta,Unresolved,19,3.6259541984732824
+107,IFN_beta,Unresolved antigen-presenting cells,11,2.099236641221374
+107,control,B cells,36,6.963249516441006
+107,control,Cytotoxic lymphocytes,11,2.127659574468085
+107,control,Erythroid cells,2,0.3868471953578337
+107,control,Monocytes,246,47.582205029013544
+107,control,NK cells,40,7.7369439071566735
+107,control,Plasmacytoid dendritic cells,1,0.19342359767891684
+107,control,Platelets,5,0.9671179883945842
+107,control,T cells,155,29.980657640232106
+107,control,Unresolved,15,2.9013539651837523
+107,control,Unresolved antigen-presenting cells,6,1.160541586073501
+1015,IFN_beta,B cells,326,13.866439812845597
+1015,IFN_beta,Cytotoxic lymphocytes,190,8.081667375584857
+1015,IFN_beta,Erythroid cells,12,0.5104210974053595
+1015,IFN_beta,Monocytes,874,37.17566992769035
+1015,IFN_beta,Myeloid/APC-like cells,26,1.105912377711612
+1015,IFN_beta,NK cells,179,7.613781369629945
+1015,IFN_beta,Plasmacytoid dendritic cells,4,0.1701403658017865
+1015,IFN_beta,Platelets,21,0.8932369204593791
+1015,IFN_beta,T cells,628,26.712037430880475
+1015,IFN_beta,Unresolved,56,2.3819651212250106
+1015,IFN_beta,Unresolved antigen-presenting cells,35,1.4887282007656317
+1015,control,B cells,402,14.709110867178923
+1015,control,Cytotoxic lymphocytes,165,6.0373216245883645
+1015,control,Erythroid cells,6,0.21953896816684962
+1015,control,Monocytes,1054,38.56567874130992
+1015,control,NK cells,191,6.9886571533113795
+1015,control,Plasmacytoid dendritic cells,9,0.3293084522502744
+1015,control,Platelets,14,0.5122575923893158
+1015,control,T cells,785,28.723015001829495
+1015,control,Unresolved,59,2.1587998536406876
+1015,control,Unresolved antigen-presenting cells,48,1.756311745334797
+1016,IFN_beta,B cells,117,7.164727495407226
+1016,IFN_beta,Cytotoxic lymphocytes,575,35.2112676056338
+1016,IFN_beta,Erythroid cells,3,0.1837109614206981
+1016,IFN_beta,Monocytes,443,27.127985303123086
+1016,IFN_beta,Myeloid/APC-like cells,15,0.9185548071034906
+1016,IFN_beta,NK cells,99,6.062461726883037
+1016,IFN_beta,Plasmacytoid dendritic cells,4,0.2449479485609308
+1016,IFN_beta,Platelets,20,1.224739742804654
+1016,IFN_beta,T cells,273,16.717697489283527
+1016,IFN_beta,Unresolved,78,4.776484996938151
+1016,IFN_beta,Unresolved antigen-presenting cells,6,0.3674219228413962
+1016,control,B cells,116,6.736353077816492
+1016,control,Cytotoxic lymphocytes,562,32.63646922183507
+1016,control,Erythroid cells,5,0.29036004645760743
+1016,control,Monocytes,498,28.9198606271777
+1016,control,NK cells,85,4.936120789779326
+1016,control,Plasmacytoid dendritic cells,1,0.05807200929152149
+1016,control,Platelets,14,0.8130081300813009
+1016,control,T cells,345,20.034843205574912
+1016,control,Unresolved,86,4.994192799070848
+1016,control,Unresolved antigen-presenting cells,10,0.5807200929152149
+1039,IFN_beta,B cells,37,6.34648370497427
+1039,IFN_beta,Cytotoxic lymphocytes,32,5.4888507718696395
+1039,IFN_beta,Erythroid cells,4,0.6861063464837049
+1039,IFN_beta,Monocytes,187,32.075471698113205
+1039,IFN_beta,Myeloid/APC-like cells,5,0.8576329331046313
+1039,IFN_beta,NK cells,21,3.6020583190394513
+1039,IFN_beta,Plasmacytoid dendritic cells,13,2.2298456260720414
+1039,IFN_beta,Platelets,10,1.7152658662092626
+1039,IFN_beta,T cells,231,39.62264150943396
+1039,IFN_beta,Unresolved,38,6.518010291595197
+1039,IFN_beta,Unresolved antigen-presenting cells,5,0.8576329331046313
+1039,control,B cells,24,5.896805896805897
+1039,control,Cytotoxic lymphocytes,25,6.142506142506143
+1039,control,Monocytes,149,36.60933660933661
+1039,control,NK cells,22,5.405405405405405
+1039,control,Plasmacytoid dendritic cells,1,0.2457002457002457
+1039,control,Platelets,6,1.4742014742014742
+1039,control,T cells,166,40.78624078624078
+1039,control,Unresolved,11,2.7027027027027026
+1039,control,Unresolved antigen-presenting cells,3,0.7371007371007371
+1244,IFN_beta,B cells,77,5.259562841530055
+1244,IFN_beta,Cytotoxic lymphocytes,42,2.8688524590163933
+1244,IFN_beta,Erythroid cells,7,0.47814207650273227
+1244,IFN_beta,Monocytes,317,21.653005464480874
+1244,IFN_beta,Myeloid/APC-like cells,33,2.2540983606557377
+1244,IFN_beta,NK cells,112,7.650273224043716
+1244,IFN_beta,Plasmacytoid dendritic cells,3,0.20491803278688525
+1244,IFN_beta,Platelets,18,1.2295081967213115
+1244,IFN_beta,T cells,804,54.91803278688525
+1244,IFN_beta,Unresolved,31,2.1174863387978142
+1244,IFN_beta,Unresolved antigen-presenting cells,20,1.366120218579235
+1244,control,B cells,84,4.47522642514651
+1244,control,Cytotoxic lymphocytes,45,2.397442727757059
+1244,control,Erythroid cells,3,0.15982951518380392
+1244,control,Monocytes,515,27.43740010655301
+1244,control,Myeloid/APC-like cells,1,0.05327650506126798
+1244,control,NK cells,116,6.180074587107086
+1244,control,Plasmacytoid dendritic cells,4,0.21310602024507191
+1244,control,Platelets,29,1.5450186467767715
+1244,control,T cells,1009,53.755993606819395
+1244,control,Unresolved,38,2.0245071923281834
+1244,control,Unresolved antigen-presenting cells,33,1.7581246670218436
+1256,IFN_beta,B cells,195,9.634387351778656
+1256,IFN_beta,Cytotoxic lymphocytes,155,7.658102766798419
+1256,IFN_beta,Erythroid cells,11,0.5434782608695652
+1256,IFN_beta,Monocytes,445,21.98616600790514
+1256,IFN_beta,Myeloid/APC-like cells,29,1.4328063241106719
+1256,IFN_beta,NK cells,193,9.535573122529645
+1256,IFN_beta,Plasmacytoid dendritic cells,14,0.691699604743083
+1256,IFN_beta,Platelets,29,1.4328063241106719
+1256,IFN_beta,T cells,870,42.984189723320156
+1256,IFN_beta,Unresolved,63,3.1126482213438735
+1256,IFN_beta,Unresolved antigen-presenting cells,20,0.9881422924901186
+1256,control,B cells,193,9.173003802281368
+1256,control,Cytotoxic lymphocytes,149,7.081749049429657
+1256,control,Erythroid cells,5,0.2376425855513308
+1256,control,Monocytes,470,22.338403041825096
+1256,control,NK cells,244,11.596958174904943
+1256,control,Plasmacytoid dendritic cells,7,0.3326996197718631
+1256,control,Platelets,31,1.4733840304182508
+1256,control,T cells,909,43.20342205323194
+1256,control,Unresolved,70,3.326996197718631
+1256,control,Unresolved antigen-presenting cells,26,1.2357414448669202
+1488,IFN_beta,B cells,250,9.819324430479183
+1488,IFN_beta,Cytotoxic lymphocytes,51,2.0031421838177534
+1488,IFN_beta,Erythroid cells,9,0.3534956794972506
+1488,IFN_beta,Monocytes,481,18.89238020424195
+1488,IFN_beta,Myeloid/APC-like cells,37,1.4532600157109192
+1488,IFN_beta,NK cells,162,6.3629222309505105
+1488,IFN_beta,Plasmacytoid dendritic cells,20,0.7855459544383346
+1488,IFN_beta,Platelets,43,1.6889238020424195
+1488,IFN_beta,T cells,1368,53.73134328358209
+1488,IFN_beta,Unresolved,92,3.613511390416339
+1488,IFN_beta,Unresolved antigen-presenting cells,33,1.296150824823252
+1488,control,B cells,187,9.234567901234568
+1488,control,Cytotoxic lymphocytes,53,2.617283950617284
+1488,control,Erythroid cells,10,0.49382716049382713
+1488,control,Monocytes,426,21.037037037037038
+1488,control,NK cells,120,5.9259259259259265
+1488,control,Plasmacytoid dendritic cells,12,0.5925925925925926
+1488,control,Platelets,27,1.3333333333333335
+1488,control,T cells,1108,54.71604938271605
+1488,control,Unresolved,56,2.7654320987654324
+1488,control,Unresolved antigen-presenting cells,26,1.2839506172839505

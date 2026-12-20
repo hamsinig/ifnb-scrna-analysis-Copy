@@ -1,0 +1,18 @@
+provisional_cell_type,IFN_beta,control
+Activated myeloid/monocyte APCs,187,1
+B cells,38,1049
+CD8-associated T cells,337,463
+Classical/inflammatory monocytes,14,3155
+Cytotoxic T cells,1174,1074
+Erythroid cells,48,34
+IFN-activated classical monocytes,2760,14
+IFN-responsive B cells,1140,88
+IFN-responsive T cells,4082,53
+IFN-responsive nonclassical monocytes,552,4
+NK cells,908,887
+Nonclassical monocytes,1,482
+Plasmacytoid dendritic cells,68,38
+Platelets,159,135
+T cells,259,4233
+Unresolved,417,362
+Unresolved antigen-presenting cells,144,166
